@@ -65,6 +65,8 @@ $('#main').innerHTML = `
       <p class="muted" style="margin-top:10px">Kaynak: Kandilli Rasathanesi${q ? ` (${esc(q.quality)})` : ''}. Son güncelleme: ${trDateTime(ev.updatedAt)}</p></div>
   </div>
 
+  ${q ? '<div class="card" id="news"><h2>Son durum ve haberler</h2><div class="muted">Haberler taranıyor…</div></div>' : ''}
+
   <div class="card" id="weather"><h2>Hava durumu (episantr)</h2><div class="muted">Yükleniyor…</div></div>
 
   <div class="card"><h2>Hangi belgeyi hazırlıyorsunuz?</h2>
@@ -116,6 +118,29 @@ if (en || st.admin) {
     box.innerHTML = `<h2>Hava durumu (episantr)</h2><div style="white-space:pre-wrap">${esc(v.havaTahmini || 'Hava durumu alınamadı.')}</div>`;
   }
 })();
+
+// Son durum ve haberler: sunucu akışları 15 dakikada bir tarar; sayfa 5 dakikada bir yeniden sorar
+const relTime = (iso) => {
+  if (!iso) return '';
+  const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
+  return m < 60 ? `${Math.max(m, 1)} dk önce` : m < 1440 ? `${Math.round(m / 60)} sa önce` : trDateTime(iso);
+};
+async function loadNews() {
+  const box = $('#news');
+  if (!box) return;
+  try {
+    const n = await api(`/api/forms/${id}/news`);
+    const items = n.items || [];
+    box.innerHTML = `<h2>Son durum ve haberler</h2>
+      ${items.length ? `<ul class="news">${items.slice(0, 15).map((x) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a>
+        <span class="muted"> · ${esc(x.source)}${x.date ? ` · ${relTime(x.date)}` : ''}</span></li>`).join('')}</ul>`
+        : '<p class="muted">Henüz bu bölgeyle ilgili haber bulunamadı. İlk haberler genellikle depremden 15–30 dakika sonra düşer.</p>'}
+      <p class="muted" style="margin-bottom:0;font-size:.82rem">Kaynaklar: Google Haberler (AFAD açıklamaları dahil), Anadolu Ajansı, TRT Haber, GDACS${n.status?.reliefweb ? ', ReliefWeb' : ''}. Başlıklar otomatik süzülür; bilgileri AFAD ve resmî kaynaklardan doğrulayın.
+      ${n.updatedAt ? ` Son tarama: ${trDateTime(n.updatedAt)}.` : ''}</p>`;
+  } catch (e) { box.innerHTML = `<h2>Son durum ve haberler</h2><p class="muted">Haberler alınamadı (${esc(e.message)}).</p>`; }
+}
+loadNews();
+setInterval(loadNews, 5 * 60e3);
 
 if (window.matchMedia('(max-width: 720px)').matches) $('#top').style.gridTemplateColumns = '1fr';
 

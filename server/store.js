@@ -45,3 +45,12 @@ export async function saveForm(form) {
 export async function deleteForm(id) {
   if (safeId(id)) await fs.rm(path.join(FORMS, `${id}.json`), { force: true });
 }
+
+// Haberler ayrı dosyada tutulur; form kaydıyla aynı anda yazılsalar da birbirini ezmezler.
+const NEWS = path.join(DATA, 'news');
+export const getNews = (id) => (safeId(id) ? readJson(path.join(NEWS, `${id}.json`), null) : null);
+export async function saveNews(id, news) {
+  if (!safeId(id)) throw new Error('geçersiz id');
+  await writeJson(path.join(NEWS, `${id}.json`), news);
+  return news;
+}

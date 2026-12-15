@@ -90,3 +90,4 @@ article.read .lead { font-size: 1.05rem; white-space: pre-wrap; background: #fff
 @media (max-width: 720px) { article.read dl { grid-template-columns: 1fr; } }
 .readonly [data-add], .readonly [data-del], .readonly [data-gadd], .readonly [data-gdel] { display: none; }
 .readonly input, .readonly textarea { background: #f8f9fb; }
+.news { padding-left: 18px; margin: 0 0 8px; } .news li { margin: 6px 0; line-height: 1.35; }

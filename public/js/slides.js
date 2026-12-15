@@ -237,7 +237,7 @@ async function toDataUrl(src) {
   } catch { return null; }
 }
 
-export async function buildBriefing(form, ekip = {}, { routes = [], maps = {} } = {}) {
+export async function buildBriefing(form, ekip = {}, { routes = [], maps = {}, news = [] } = {}) {
   const rota = routes[0] ? `${routes[0].text}${routes[0].yollar.length ? ` (${routes[0].yollar.join(', ')})` : ''}` : '';
   const v = { ...form.values };
   const q = form.quake;
@@ -268,6 +268,13 @@ export async function buildBriefing(form, ekip = {}, { routes = [], maps = {} } 
   const map = maps.fay;
   if (map) slides.push([{ columns: [{ image: map, fit: [400, 270], width: 410 }, { width: '*', stack: [{ text: 'Depremle ilgili ne biliyoruz?', fontSize: 18, bold: true, margin: [10, 10, 0, 10] }, { ul: know, fontSize: 10.5, margin: [10, 0, 0, 0] }] }] }]);
   else if (know.length) slides.push(...bulletSlides('Depremle ilgili ne biliyoruz?', know));
+  // 2b. Son durum ve haberler (başlık ve bağlantı)
+  if (news.length) {
+    const fmt = (iso) => (iso ? new Date(iso).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '');
+    const list = news.slice(0, 10).map((x) => ({ text: [{ text: x.title, link: x.link, color: NAVY }, { text: `  ${x.source}${x.date ? ` · ${fmt(x.date)}` : ''}`, color: '#666', fontSize: 8.5 }], margin: [0, 0, 0, 3] }));
+    slides.push([titleBlock('Son durum ve haberler'), { ul: list, fontSize: 10 },
+      { text: `PDF hazırlanırken derlendi (${fmt(new Date().toISOString())}). Bilgileri AFAD ve resmî kaynaklardan doğrulayın.`, fontSize: 8, color: '#666', margin: [0, 8, 0, 0] }]);
+  }
   // 3. Şehre ait önemli bilgiler
   slides.push(...bulletSlides('Şehre ait önemli bilgiler', kvItems(v, [['Nüfus', 'nufus'], ['Yüzölçümü', 'yuzolcumu'], ['Rakım', 'rakim'], ['Koordinat', 'koordinat'], ['Fay hatları', 'fayHatlari']])));
   // 4. Önemli depremler

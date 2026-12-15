@@ -73,8 +73,10 @@ $('#pdf').onclick = async () => {
         form.geo?.hastaneler?.length ? hospitalMap(q, form.geo.hastaneler) : null,
       ]);
     }
+    step('Haberler alınıyor…');
+    const news = q ? (await api(`/api/forms/${id}/news`).catch(() => ({ items: [] }))).items || [] : [];
     step('PDF hazırlanıyor…');
-    await downloadBriefing(f, ekip, { routes, maps });
+    await downloadBriefing(f, ekip, { routes, maps, news });
     $('#pdfNote').textContent = '';
   } catch (e) { toast(`PDF hazırlanamadı: ${e.message}`); $('#pdfNote').textContent = ''; }
   $('#pdf').disabled = false;

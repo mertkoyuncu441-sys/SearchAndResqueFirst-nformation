@@ -3,6 +3,7 @@ import { fetchList, distanceKm } from './kandilli.js';
 import { quakeForm } from './prefill.js';
 import * as store from './store.js';
 import { enrichForm, refreshWeather } from './enrich/index.js';
+import { refreshNews, refreshAllNews, NEWS_REFRESH_MS } from './news.js';
 
 export const MIN_MAG = Number(process.env.MIN_MAG || 5);
 const POLL_SEC = Number(process.env.POLL_SEC || 60);
@@ -46,6 +47,7 @@ export async function ingest(list) {
     state.processed[q.id] = form.id;
     created.push(form);
     enrichForm(form.id); // arka planda: hava, geçmiş depremler, tesisler, araştırma
+    refreshNews(form.id).catch((e) => console.error('[haber]', e.message));
     console.log(`[poller] ${q.region} ${q.magType}${q.mag} için form oluşturuldu: ${form.id}`);
   }
   await store.saveState(state);
@@ -75,6 +77,7 @@ export function startPoller() {
   pollOnce();
   setInterval(pollOnce, POLL_SEC * 1000).unref();
   setInterval(refreshWeather, 3 * 3600 * 1000).unref(); // hava tahmini 3 saatte bir yenilenir
+  setInterval(refreshAllNews, NEWS_REFRESH_MS).unref(); // haberler 15 dakikada bir
 }
 
 // Kullanıcı listedeki herhangi bir depreme tıkladığında (eşik altı da olsa) kayıt açar ve bilgi toplamayı başlatır.
@@ -91,6 +94,7 @@ export function openQuake(quakeId) {
       s.processed[quakeId] = form.id;
       await store.saveState(s);
       enrichForm(form.id);
+      refreshNews(form.id).catch((e) => console.error('[haber]', e.message));
       return form.id;
     })().finally(() => setTimeout(() => opening.delete(quakeId), 5000)));
   }

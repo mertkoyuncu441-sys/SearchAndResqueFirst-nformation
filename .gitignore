@@ -2,6 +2,7 @@ node_modules/
 # Çalışma verisi (sunucuda oluşur)
 data/state.json
 data/forms/
+data/news/
 data/uploads/*
 !data/uploads/kutahya-*.jpg
 # Gizli bilgiler

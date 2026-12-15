@@ -7,6 +7,7 @@ import { DOCS } from '../public/js/schema.js';
 import { startPoller, pollOnce, ingest, openQuake, MIN_MAG } from './poller.js';
 import { parseList } from './kandilli.js';
 import { enrichForm } from './enrich/index.js';
+import { refreshNews } from './news.js';
 import { isAdmin, login, logout, requireAdmin, canEdit, newKey, sha } from './auth.js';
 
 const app = express();
@@ -93,6 +94,16 @@ app.get('/api/forms/:id', wrap(async (req, res) => {
   if (!f) return res.status(404).json({ error: 'form yok' });
   res.json({ ...publicForm(f), canEdit: canEdit(req, f) });
 }));
+// Son durum ve haberler (herkese açık). Kişisel belgeler ana deprem kaydının haberlerini gösterir.
+app.get('/api/forms/:id/news', wrap(async (req, res) => {
+  const f = await store.getForm(req.params.id);
+  if (!f) return res.status(404).json({ error: 'form yok' });
+  const id = f.parentId || f.id;
+  try { res.json((await refreshNews(id)) || { items: [] }); } catch (e) {
+    res.json({ ...((await store.getNews(id)) || { items: [] }), error: e.message });
+  }
+}));
+app.post('/api/forms/:id/news', requireAdmin, wrap(async (req, res) => res.json(await refreshNews(req.params.id, { force: true }))));
 app.put('/api/forms/:id', wrap(async (req, res) => {
   const f = await store.getForm(req.params.id);
   if (!f) return res.status(404).json({ error: 'form yok' });

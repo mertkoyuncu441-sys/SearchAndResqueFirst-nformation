@@ -30,6 +30,15 @@ Yeni bir M5+ deprem kaydı açıldığında sunucu arka planda bölge bilgilerin
 | Rota | OSRM (tarayıcıda) | Ekip üssünden en fazla 3 alternatif güzergâh, geçtiği yol numaraları, güzergâh haritası | Demo sunucu, saniyede 1 istek |
 | Haritalar (PDF) | OpenStreetMap, Macrostrat (jeoloji, CC BY 4.0), OpenTopoMap (topoğrafya) karoları, tarayıcıda çizilir | Fay, jeoloji, topoğrafya, güzergâh ve numaralı hastane haritaları | Karo sunucularının adil kullanım kuralları |
 
+### Son durum ve haberler
+Deprem sayfasında ve brifing PDF'inde **Son durum ve haberler** bölümü bulunur. Sunucu, deprem kaydı açıldığında ve sonraki 3 gün boyunca 15 dakikada bir şu ücretsiz, anahtarsız RSS akışlarını tarar:
+- Google Haberler araması (`"<il>" deprem` ve `"<il>" AFAD`): bütün haber sitelerini ve AFAD açıklamalarını kapsar
+- Anadolu Ajansı (güncel) ve TRT Haber (son dakika, Türkiye)
+- GDACS (BM/AB Küresel Afet Uyarı ve Koordinasyon Sistemi): episantra 150 km içindeki deprem uyarıları
+- İsteğe bağlı ReliefWeb (BM OCHA) raporları: ReliefWeb onaylı bir uygulama adı ister; https://apidoc.reliefweb.int adresinden alınıp `RELIEFWEB_APPNAME` ile tanımlanır.
+
+Yalnızca depremden sonra yayımlanmış, il ya da ilçe adını **ve** deprem/AFAD/artçı/enkaz gibi bir kelimeyi içeren başlıklar alınır. Haber metni kopyalanmaz; başlık, kaynak, saat ve bağlantı saklanır (`data/news/`).
+
 Site deprem başına yalnızca birkaç istek yapar; bu sınırlara yaklaşmaz. Yalnızca boş alanlar ya da daha önce otomatik doldurulmuş alanlar yazılır; yöneticinin elle girdiği bilgi ezilmez. Kaynaklar formun "Kaynaklar" alanına ve deprem sayfasına eklenir. Yönetici "Yeniden araştır" ile süreci tekrar başlatabilir.
 
 **İsteğe bağlı, ücretli:** `ANTHROPIC_API_KEY` tanımlanırsa ek olarak Claude ile web araştırması yapılır (AFAD açıklamaları, son durum, yapı stoku vb.). Varsayılan olarak kapalıdır.
@@ -59,6 +68,8 @@ npm test
 | `DATA_DIR` | ./data | JSON veri klasörü (yedekleyin) |
 | `POLL_DISABLED` | – | Takibi kapatır |
 | `ADMIN_PASSWORD` | (dev: admin) | Yönetici şifresi. Tanımlı değilse yönetici girişi kapalıdır |
+| `NEWS_REFRESH_MIN` / `NEWS_ACTIVE_DAYS` | Haber tarama sıklığı (dk, varsayılan 15) ve kaç gün süreceği (varsayılan 3) |
+| `RELIEFWEB_APPNAME` | İsteğe bağlı ReliefWeb uygulama adı |
 | `ANTHROPIC_API_KEY` | – | İsteğe bağlı, ücretli: tanımlıysa ek olarak Claude ile web araştırması yapılır |
 | `RESEARCH_MODEL` | claude-opus-5-5 | Araştırma modeli |
 | `SESSION_SECRET` | rastgele | Yönetici çerezini imzalar; sabit verilmezse yeniden başlatmada oturum düşer |
