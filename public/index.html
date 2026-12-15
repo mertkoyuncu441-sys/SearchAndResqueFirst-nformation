@@ -1,0 +1,71 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Depremler ve formlar · Ön-Görev Formu</title><link rel="stylesheet" href="/css/app.css"><link rel="icon" href="data:,"></head>
+<body><main>
+  <div class="card"><div class="row">
+    <div class="grow"><h1>Depremler</h1>
+      <div class="muted" id="status">Durum yükleniyor…</div></div>
+    <span id="adminTools" hidden class="row">
+      <button id="poll">Kandilli'yi şimdi kontrol et</button>
+      <button id="sim" hidden>Örnek 5+ deprem dene</button>
+    </span>
+  </div></div>
+
+  <div class="card">
+    <div class="row"><h2 class="grow">Deprem sayfaları</h2>
+      <span id="newTools" hidden class="row"><select id="il" style="width:220px"><option value="">İl seç (isteğe bağlı)</option></select>
+      <button class="primary" id="new">Elle yeni kayıt</button></span></div>
+    <p class="muted" style="margin-top:0">Her M5+ depremde otomatik açılır. Sayfayı açıp görevinize uygun belgeyi seçin; size ait kopya <a href="/belgelerim.html">Belgelerim</a> altında saklanır.</p>
+    <table><thead><tr><th>Deprem</th><th>Kaynak</th><th>Oluşturma</th><th>Son güncelleme</th><th></th></tr></thead>
+    <tbody id="forms"></tbody></table>
+  </div>
+
+  <div class="card">
+    <div class="row"><div class="grow"><h2 style="margin:0">Kandilli son depremler</h2><div class="muted">İstediğiniz depreme tıklayın: bölge bilgileri toplanır ve örnek brifing düzeninde PDF hazırlanır.</div></div>
+      <label class="muted"><input type="checkbox" id="only3" style="width:auto" checked> Sadece M3+</label></div>
+    <table><thead><tr><th>Tarih / saat (TSİ)</th><th>Büyüklük</th><th>Derinlik</th><th>Yer</th><th>Çözüm</th><th></th></tr></thead>
+    <tbody id="quakes"></tbody></table>
+  </div>
+</main>
+<script type="module">
+import { $, api, esc, header, toast, trDateTime, status } from '/js/common.js';
+header('/');
+const st = await status();
+$('#adminTools').hidden = !st.admin;
+$('#newTools').hidden = !st.admin;
+$('#sim').hidden = !st.dev;
+async function load() {
+  const s = await api('/api/status');
+  $('#status').innerHTML = `<b>M${s.minMag}+</b> depremlerde deprem sayfası otomatik hazırlanır · Son Kandilli kontrolü: ${s.lastPoll ? trDateTime(s.lastPoll) : 'henüz yok'}`
+    + (s.lastError && st.admin ? ` · <span style="color:var(--danger)">Hata: ${esc(s.lastError)}</span>` : '');
+  const forms = await api('/api/forms');
+  const href = (f) => (f.quake ? `/deprem.html?id=${f.id}` : `/form.html?id=${f.id}`);
+  $('#forms').innerHTML = forms.map((f) => `<tr>
+    <td><a href="${href(f)}">${esc(f.title)}</a></td>
+    <td>${f.source === 'kandilli' ? '<span class="badge auto">Otomatik</span>' : f.source === 'istek' ? '<span class="badge">İstek üzerine</span>' : '<span class="badge">Manuel</span>'}</td>
+    <td>${trDateTime(f.createdAt)}</td><td>${trDateTime(f.updatedAt)}</td>
+    <td><a class="btn small" href="${href(f)}">${f.quake ? 'Deprem sayfası' : 'Aç'}</a></td></tr>`).join('') || '<tr><td colspan="5" class="muted">Henüz kayıt yok.</td></tr>';
+  const qs = await api(`/api/quakes?limit=150&min=${$('#only3').checked ? 3 : 0}`);
+  $('#quakes').innerHTML = qs.map((q) => `<tr class="${q.mag >= s.minMag ? 'hl' : ''}">
+    <td>${q.date.split('-').reverse().join('.')} ${q.time}</td>
+    <td><span class="badge ${q.mag >= s.minMag ? 'big' : q.mag >= 4 ? 'mid' : ''}">${q.magType} ${q.mag?.toFixed(1) ?? '-'}</span></td>
+    <td>${q.depth} km</td><td>${esc(q.region)}</td><td class="muted">${esc(q.quality)}</td>
+    <td style="white-space:nowrap">${q.formId ? `<a class="btn small" href="/rapor.html?id=${q.formId}">PDF brifing</a> <a class="small" href="/deprem.html?id=${q.formId}">Sayfa</a>`
+      : `<button class="small primary" data-open="${q.id}">Bilgi topla, PDF al</button>`}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">Liste boş. Kandilli henüz okunamadı.</td></tr>';
+}
+if (st.admin) {
+  const iller = await api('/api/iller');
+  $('#il').insertAdjacentHTML('beforeend', iller.map((i) => `<option>${esc(i.ad)}</option>`).join(''));
+  $('#new').onclick = async () => { const f = await api('/api/forms', { method: 'POST', body: { il: $('#il').value || null } }); location.href = `/form.html?id=${f.id}`; };
+  $('#poll').onclick = async () => { const r = await api('/api/quakes/poll', { method: 'POST' }); toast(r.ok ? `${r.count} kayıt okundu, ${r.created} yeni sayfa` : `Hata: ${r.error}`); load(); };
+}
+$('#sim').onclick = async () => { const r = await api('/api/dev/simulate', { method: 'POST' }); toast(`${r.created.length} yeni sayfa`); load(); };
+$('#quakes').onclick = async (e) => {
+  const qid = e.target.dataset.open;
+  if (!qid) return;
+  e.target.disabled = true; e.target.textContent = 'Açılıyor…';
+  try { const r = await api(`/api/quakes/${qid}/open`, { method: 'POST' }); location.href = `/rapor.html?id=${r.formId}`; }
+  catch (err) { toast(err.message); e.target.disabled = false; e.target.textContent = 'Bilgi topla, PDF al'; }
+};
+$('#only3').onchange = load;
+load(); setInterval(load, 60000);
+</script></body></html>

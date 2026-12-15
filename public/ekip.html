@@ -1,0 +1,55 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ekip profilim · Ön-Görev Formu</title><link rel="stylesheet" href="/css/app.css"><link rel="icon" href="data:,"></head>
+<body><main>
+  <div class="card"><h1>Ekip profilim</h1>
+    <p class="muted">Ekibinizin araç, oturma planı, telsiz ve tahliye bilgileri. Bu bilgiler <b>yalnızca bu tarayıcıda</b> saklanır ve başka kimse göremez; bir deprem sayfasından belge seçtiğinizde belgenize otomatik eklenir. Üs koordinatı, depremin ekibinize uzaklığını hesaplamak için kullanılır.</p>
+    <div class="row" style="margin-bottom:10px"><label style="width:200px">Üs koordinatı (enlem, boylam)</label>
+      <input id="lat" style="width:140px" placeholder="39.9334"><input id="lon" style="width:140px" placeholder="32.8597"><span class="saved" id="saved"></span></div>
+    <div class="row">
+      <button id="export">Profili dosyaya kaydet</button>
+      <button id="import">Dosyadan profil yükle</button>
+      <button id="clear">Profili temizle</button>
+      <span class="muted">Başka bir bilgisayara taşımak ya da ekip arkadaşlarınızla paylaşmak için dosyayı kullanın.</span>
+    </div>
+  </div>
+  <div id="form"></div>
+</main>
+<script type="module">
+import { $, api, header, toast, getProfile, saveProfile } from '/js/common.js';
+import { SCHEMA } from '/js/schema.js';
+import { renderForm } from '/js/formview.js';
+header('/ekip.html');
+const ekip = getProfile();
+$('#lat').value = ekip.ussKonum?.lat ?? ''; $('#lon').value = ekip.ussKonum?.lon ?? '';
+let t;
+const save = () => { clearTimeout(t); t = setTimeout(() => {
+  const lat = parseFloat($('#lat').value), lon = parseFloat($('#lon').value);
+  ekip.ussKonum = isFinite(lat) && isFinite(lon) ? { lat, lon } : null;
+  saveProfile(ekip); $('#saved').textContent = 'Bu tarayıcıya kaydedildi'; }, 400); };
+$('#lat').oninput = $('#lon').oninput = save;
+renderForm($('#form'), SCHEMA.filter((s) => s.team), ekip, save);
+
+$('#export').onclick = () => {
+  const blob = new Blob([JSON.stringify({ ...ekip, _tur: 'stk-ekip-profili' }, null, 2)], { type: 'application/json' });
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `${(ekip.ekipAdi || 'ekip').replace(/\W+/g, '-')}-profili.json` });
+  a.click();
+};
+$('#import').onclick = () => {
+  const inp = Object.assign(document.createElement('input'), { type: 'file', accept: '.json,application/json' });
+  inp.onchange = async () => {
+    try {
+      const data = JSON.parse(await inp.files[0].text());
+      if (data._tur !== 'stk-ekip-profili') throw new Error('Bu dosya bir ekip profili değil');
+      toast('Profil yükleniyor…');
+      // Dosyaya gömülü görseller sunucuya yüklenir
+      for (const g of data.gorseller || []) {
+        if (g.src?.startsWith('data:')) g.src = (await api('/api/upload', { method: 'POST', body: { name: g.baslik, dataUrl: g.src } })).src;
+      }
+      delete data._tur;
+      saveProfile(data); location.reload();
+    } catch (e) { toast(e.message); }
+  };
+  inp.click();
+};
+$('#clear').onclick = () => { if (confirm('Ekip profili bu tarayıcıdan silinsin mi?')) { saveProfile({}); location.reload(); } };
+</script></body></html>

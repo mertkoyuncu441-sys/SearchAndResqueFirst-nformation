@@ -1,0 +1,17 @@
+# Docker kullanılmayacaksa: /etc/systemd/system/stk.service
+# Kurulum: kodu /opt/stk altına koyun, `npm ci --omit=dev`, sonra
+#   systemctl daemon-reload && systemctl enable --now stk
+[Unit]
+Description=Arama Kurtarma On-Gorev Formu
+After=network-online.target
+
+[Service]
+WorkingDirectory=/opt/stk
+ExecStart=/usr/bin/node server/index.js
+Environment=PORT=3000 MIN_MAG=5 POLL_SEC=60
+Environment=ADMIN_PASSWORD=BURAYI-DEGISTIRIN SESSION_SECRET=uzun-rastgele-bir-metin
+Restart=always
+User=www-data
+
+[Install]
+WantedBy=multi-user.target

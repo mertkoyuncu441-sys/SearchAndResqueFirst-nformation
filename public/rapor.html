@@ -1,0 +1,82 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brifing PDF · Ön-Görev Formu</title><link rel="stylesheet" href="/css/app.css"><link rel="icon" href="data:,">
+<script src="/vendor/pdfmake.min.js"></script><script src="/vendor/vfs_fonts.js"></script></head>
+<body><main>
+  <div class="hero" id="hero"></div>
+  <div class="card">
+    <h2>Bölge bilgileri toplanıyor</h2>
+    <div id="steps"></div>
+    <p class="muted" id="note"></p>
+    <div id="durum" hidden style="margin-top:12px">
+      <h3 style="font-size:1rem">Brifinge eklenecek durum bilgileri <span class="muted">(isteğe bağlı, yalnızca bu tarayıcıda saklanır)</span></h3>
+      <label style="display:block;margin:6px 0">AFAD seviyesi / açıklaması<input id="afad" style="width:100%" placeholder="ör. 3. seviye – il afet planı devrede, çevre illerden destek"></label>
+      <label style="display:block;margin:6px 0">Ekip durumu<input id="ekipDurum" style="width:100%" placeholder="ör. Alarm verildi, ekip toplanma noktasında bekliyor"></label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="primary" id="pdf" disabled>Brifing PDF'ini indir</button>
+      <a class="btn" id="page">Deprem sayfasını aç</a>
+      <span class="muted" id="pdfNote"></span>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { $, api, esc, header, getProfile, toast } from '/js/common.js';
+import { downloadBriefing, fetchRoutes, faultMap, geologyMap, topoMap, routeMap, hospitalMap } from '/js/slides.js';
+header('/');
+const id = new URLSearchParams(location.search).get('id');
+$('#page').href = `/deprem.html?id=${id}`;
+const NAMES = { hava: 'Hava durumu (Open-Meteo)', gecmisDepremler: 'Geçmiş depremler (USGS)', osm: 'Hastane, havalimanı, altyapı (OpenStreetMap)', vikipedi: 'İl bilgileri (Vikipedi / Vikiveri)', faylar: 'Aktif faylar (GEM Küresel Aktif Fay Veritabanı)', yapiStoku: 'Yapı stoku (TÜİK)', arastirma: 'Web araştırması' };
+let form;
+async function load() {
+  form = await api(`/api/forms/${id}`);
+  const q = form.quake, en = form.enrich || {};
+  $('#hero').innerHTML = `${q ? `<div class="mag">${String(q.mag).replace('.', ',')}<small>${q.magType}</small></div>` : ''}
+    <div class="grow"><h1>${esc(form.il || q?.region || form.title)} Depremi</h1><div class="sub">${esc(q?.region || '')} · ${q ? q.date.split('-').reverse().join('.') + ' ' + q.time.slice(0, 5) : ''} (TSİ) · ${q?.depth ?? ''} km</div></div>`;
+  const done = en.status === 'bitti';
+  const keys = Object.keys(NAMES).filter((k) => k !== 'arastirma' || en.steps?.arastirma);
+  $('#steps').innerHTML = keys.map((k) => {
+    const s = en.steps?.[k];
+    const icon = !s ? (done ? '–' : '⏳') : s === 'tamam' ? '✅' : '⚠️';
+    return `<div style="padding:4px 0">${icon} ${NAMES[k]} ${s && s !== 'tamam' ? `<span class="muted">(${esc(s)})</span>` : ''}</div>`;
+  }).join('');
+  $('#note').textContent = done ? 'Bilgiler hazır. PDF örnek brifing belgesi düzeninde, sunum biçiminde hazırlanır. Ekip profilinizdeki araç, telsiz ve tahliye bilgileri de eklenir.'
+    : 'Bu işlem genellikle 1–2 dakika sürer. Sayfayı kapatmayın.';
+  $('#pdf').disabled = !done;
+  if (done && $('#durum').hidden) {
+    const saved = JSON.parse(localStorage.getItem(`stk.durum.${id}`) || '{}');
+    $('#afad').value = saved.afadSeviye ?? form.values.afadSeviye ?? '';
+    $('#ekipDurum').value = saved.ekipDurumu ?? form.values.ekipDurumu ?? '';
+    $('#durum').hidden = false;
+  }
+  if (!done) setTimeout(load, 4000);
+}
+await load();
+
+$('#pdf').onclick = async () => {
+  $('#pdf').disabled = true; $('#pdfNote').textContent = 'PDF hazırlanıyor…';
+  try {
+    const ekip = getProfile();
+    const base = ekip.ussKonum && isFinite(ekip.ussKonum.lat) ? ekip.ussKonum : null;
+    const q = form.quake;
+    const durum = { afadSeviye: $('#afad').value.trim(), ekipDurumu: $('#ekipDurum').value.trim() };
+    localStorage.setItem(`stk.durum.${id}`, JSON.stringify(durum));
+    const f = { ...form, values: { ...form.values, ...durum } };
+    const step = (t) => { $('#pdfNote').textContent = t; };
+    let routes = [];
+    const maps = {};
+    if (q) {
+      if (base) { step('Güzergâhlar hesaplanıyor…'); routes = await fetchRoutes(base, q); }
+      step('Haritalar çiziliyor…');
+      [maps.fay, maps.jeoloji, maps.topo, maps.rota, maps.hastane] = await Promise.all([
+        faultMap(q, form.geo, base), geologyMap(q, form.geo), topoMap(q),
+        routes.length ? routeMap(q, base, routes) : null,
+        form.geo?.hastaneler?.length ? hospitalMap(q, form.geo.hastaneler) : null,
+      ]);
+    }
+    step('PDF hazırlanıyor…');
+    await downloadBriefing(f, ekip, { routes, maps });
+    $('#pdfNote').textContent = '';
+  } catch (e) { toast(`PDF hazırlanamadı: ${e.message}`); $('#pdfNote').textContent = ''; }
+  $('#pdf').disabled = false;
+};
+</script></body></html>

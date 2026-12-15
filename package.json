@@ -1,0 +1,21 @@
+{
+  "name": "stk-onbilgi",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/dev.js",
+    "test": "node --test server/*.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "express": "^4.22.3",
+    "iconv-lite": "^0.7.3",
+    "leaflet": "1.9",
+    "pdfmake": "^0.2.23"
+  },
+  "type": "module"
+}

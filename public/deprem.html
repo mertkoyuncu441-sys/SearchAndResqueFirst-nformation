@@ -1,0 +1,155 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deprem · Ön-Görev Formu</title><link rel="stylesheet" href="/css/app.css"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/vendor/leaflet.css"><script src="/vendor/leaflet.js"></script></head>
+<body><main id="main"></main>
+<script type="module">
+import { $, api, esc, header, trDateTime, status, getProfile, myDocs, rememberDoc } from '/js/common.js';
+import { SCHEMA, DOCS } from '/js/schema.js';
+import { galleryHtml } from '/js/images.js';
+header('/');
+const id = new URLSearchParams(location.search).get('id');
+const [ev, st] = await Promise.all([api(`/api/forms/${id}`), status()]);
+const ekip = getProfile();
+const v = ev.values, q = ev.quake;
+let rota = '';
+const children = myDocs().filter((f) => f.parentId === id);
+// Üsse uzaklık bu tarayıcıdaki ekip profiline göre hesaplanır
+const base = ekip.ussKonum;
+if (q && base && isFinite(base.lat) && isFinite(base.lon)) {
+  const R = 6371, r = Math.PI / 180, dLa = (q.lat - base.lat) * r, dLo = (q.lon - base.lon) * r;
+  const h = Math.sin(dLa / 2) ** 2 + Math.cos(base.lat * r) * Math.cos(q.lat * r) * Math.sin(dLo / 2) ** 2;
+  v.ussUzaklik = `${Math.round(2 * R * Math.asin(Math.sqrt(h)))} km kuş uçuşu (${ekip.ekipUssu || 'ekip üssü'})`;
+}
+document.title = `${ev.title} · Ön-Görev Formu`;
+
+const has = (x) => (Array.isArray(x) ? x.some((r) => r.some?.((c) => c)) : String(x ?? '').trim() !== '');
+const trD = (d) => (d ? d.split('-').reverse().join('.') : '');
+const linkify = (t) => esc(t).replace(/https?:\/\/[^\s<]+/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+const stat = (label, val) => (val ? `<div class="stat"><b>${esc(val)}</b><span>${label}</span></div>` : '');
+const tableHtml = (f, rows) => `<div style="overflow-x:auto;margin-bottom:12px"><table><thead><tr>${f.columns.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead>
+  <tbody>${rows.filter((r) => r.some((c) => c)).map((r) => `<tr>${f.columns.map((_, i) => `<td>${esc(r[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+const SKIP = new Set(['ilkRaporlar', 'afetTuru', 'sonDurum', 'kaynaklar', 'havaTahmini']);
+const SRC = { hava: 'Open-Meteo', gecmisDepremler: 'USGS', osm: 'OpenStreetMap', vikipedi: 'Vikipedi/Vikiveri', arastirma: 'web araştırması', faylar: 'GEM aktif faylar', standart: 'standart uyarı', yapiStoku: 'TÜİK yapı stoku' };
+const autoNote = (k) => (ev.auto?.[k] ? ` <span class="badge auto" title="Otomatik dolduruldu">${ev.auto[k].split('+').map((x) => SRC[x] || x).join(' + ')}</span>` : '');
+const sectionHtml = (s) => {
+  const simple = s.fields.filter((f) => f.type !== 'table' && !SKIP.has(f.key) && has(v[f.key]));
+  const tables = s.fields.filter((f) => f.type === 'table' && has(v[f.key]));
+  const gal = galleryHtml(v.gorseller, s.id);
+  if (!simple.length && !tables.length && !gal) return '';
+  return `<section class="card" id="s-${s.id}"><h2>${esc(s.title.replace(/^\d+\.\s*/, ''))}</h2>
+    ${simple.length ? `<dl>${simple.map((f) => `<dt>${esc(f.label)}${autoNote(f.key)}</dt><dd>${linkify(f.type === 'date' ? trD(v[f.key]) : v[f.key])}</dd>`).join('')}</dl>` : ''}
+    ${tables.map((f) => `<h3 class="muted" style="font-size:.95rem">${esc(f.label)}</h3>${tableHtml(f, v[f.key])}`).join('')}
+    ${gal}</section>`;
+};
+
+const place = ev.il || (q ? q.region : ev.title);
+$('#main').innerHTML = `
+  <div class="hero">
+    ${q ? `<div class="mag">${q.mag.toFixed(1).replace('.', ',')}<small>${q.magType}</small></div>` : ''}
+    <div class="grow"><h1>${esc(place)} ${esc(v.afetTuru || 'Depremi')}${v.afetTuru === 'Deprem' ? 'i' : ''}</h1>
+      <div class="sub">${esc(v.etkilenenBolge)} · ${trD(v.tarih)} ${esc(v.yerelSaat)} (TSİ)</div>
+      ${ekip.ekipAdi ? `<div class="sub" style="margin-top:6px">${esc(ekip.ekipAdi)} için</div>` : ''}</div>
+    <a class="btn primary" href="/rapor.html?id=${id}">Brifing PDF'i</a>
+    ${st.admin ? `<a class="btn" href="/form.html?id=${id}">Ana kaydı düzenle</a>` : ''}
+  </div>
+  <div id="enrich"></div>
+  <div class="stats">
+    ${stat('Büyüklük', v.buyukluk)}${stat('Derinlik', v.derinlik)}${stat('Yerel saat', v.yerelSaat)}
+    ${stat('Ekip üssüne uzaklık', v.ussUzaklik)}${stat('Nüfus', (v.nufus || '').split(' (')[0])}${stat('Koordinat', v.koordinat)}
+  </div>
+  <div class="card" style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px" id="top">
+    <div>${q ? '<div id="map"></div>' : '<div class="muted">Koordinat yok.</div>'}</div>
+    <div><h2>Depremle ilgili ne biliyoruz?</h2><div class="lead" style="white-space:pre-wrap">${esc(v.ilkRaporlar || 'Henüz bilgi girilmedi.')}</div>
+      ${v.sonDurum ? `<h3 style="margin:14px 0 6px;font-size:1rem">Son durum${autoNote('sonDurum')}</h3><div style="white-space:pre-wrap">${linkify(v.sonDurum)}</div>` : ''}
+      <p class="muted" style="margin-top:10px">Kaynak: Kandilli Rasathanesi${q ? ` (${esc(q.quality)})` : ''}. Son güncelleme: ${trDateTime(ev.updatedAt)}</p></div>
+  </div>
+
+  <div class="card" id="weather"><h2>Hava durumu (episantr)</h2><div class="muted">Yükleniyor…</div></div>
+
+  <div class="card"><h2>Hangi belgeyi hazırlıyorsunuz?</h2>
+    <p class="muted" style="margin-top:0">Görevinize uygun belgeyi seçin. Bu sayfadaki bilgilerle${ekip.ekipAdi ? ` ve <b>${esc(ekip.ekipAdi)}</b> ekip profilinizle` : ''} doldurulmuş <b>size ait</b> bir kopya açılır; yalnızca o belgenin bölümlerini düzenleyip PDF olarak indirebilirsiniz. Sizin düzenlemeniz bu sayfayı ya da başkalarının belgelerini değiştirmez.
+    ${ekip.ekipAdi ? '' : ' <a href="/ekip.html">Ekip profilinizi</a> doldurursanız araç, telsiz ve üs bilgileriniz belgelere otomatik eklenir.'}</p>
+    <div class="docs">${DOCS.map((d) => `<div class="doc"><div class="ic">${d.icon}</div><h3>${esc(d.title)}</h3>
+      <div class="who">${esc(d.who)}</div><p>${esc(d.desc)}</p>
+      <button class="primary" data-doc="${d.id}">Bu belgeyle başla</button></div>`).join('')}</div>
+    ${children.length ? `<h3 style="margin:18px 0 6px">Bu depremden hazırladığınız belgeler</h3><table><tbody>${children.map((c) =>
+      `<tr><td><a href="/form.html?id=${c.id}">${esc(c.title)}</a></td><td class="muted">${trDateTime(c.updatedAt)}</td></tr>`).join('')}</tbody></table>` : ''}
+  </div>
+
+  <article class="read">${SCHEMA.map(sectionHtml).join('')}
+    ${(ev.enrich?.sources || []).length ? `<section class="card"><h2>Kaynaklar</h2><ul>${ev.enrich.sources.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.baslik)}</a></li>`).join('')}</ul>
+      <p class="muted">Otomatik toplanan bilgiler hata içerebilir; kritik kararlar öncesinde AFAD ve resmî kaynaklardan doğrulayın.</p></section>` : ''}</article>`;
+
+// Otomatik araştırma durumu
+const en = ev.enrich;
+if (en || st.admin) {
+  const steps = Object.entries(en?.steps || {}).map(([k, val]) => `${SRC[k] || k}: ${esc(val)}`).join(' · ');
+  $('#enrich').innerHTML = `<div class="card" style="border-left:4px solid ${en?.status === 'calisiyor' ? 'var(--warn)' : 'var(--ok)'}"><div class="row">
+    <div class="grow">${en?.status === 'calisiyor' ? '<b>Bölge bilgileri otomatik araştırılıyor…</b> Sayfa kendini yenileyecek.' : en ? `<b>Bölge bilgileri otomatik toplandı</b> (${trDateTime(en.finishedAt || en.hizliBitti)}). Hava tahmini 3 saatte bir yenilenir.` : 'Bu kayıt için otomatik araştırma yapılmadı.'}
+      ${steps ? `<div class="muted" style="font-size:.82rem;margin-top:4px">${steps}</div>` : ''}</div>
+    ${st.admin && q ? '<button id="reEnrich">Yeniden araştır</button>' : ''}</div></div>`;
+  if (en?.status === 'calisiyor') setTimeout(() => location.reload(), 15000);
+  $('#reEnrich')?.addEventListener('click', async () => { await api(`/api/forms/${id}/enrich`, { method: 'POST' }); setTimeout(() => location.reload(), 800); });
+}
+
+// Canlı hava durumu: tarayıcı doğrudan Open-Meteo'dan çeker (sayfa her açıldığında günceldir)
+(async () => {
+  const box = $('#weather');
+  if (!q) { box.remove(); return; }
+  const WMO = { 0: ['Açık', '☀️'], 1: ['Az bulutlu', '🌤️'], 2: ['Parçalı bulutlu', '⛅'], 3: ['Kapalı', '☁️'], 45: ['Sis', '🌫️'], 48: ['Sis', '🌫️'], 51: ['Çisenti', '🌦️'], 53: ['Çisenti', '🌦️'], 55: ['Çisenti', '🌦️'], 61: ['Hafif yağmur', '🌧️'], 63: ['Yağmur', '🌧️'], 65: ['Kuvvetli yağmur', '🌧️'], 66: ['Dondurucu yağmur', '🌧️'], 67: ['Dondurucu yağmur', '🌧️'], 71: ['Hafif kar', '🌨️'], 73: ['Kar', '🌨️'], 75: ['Yoğun kar', '❄️'], 77: ['Kar', '🌨️'], 80: ['Sağanak', '🌦️'], 81: ['Sağanak', '🌧️'], 82: ['Şiddetli sağanak', '⛈️'], 85: ['Kar sağanağı', '🌨️'], 86: ['Kar sağanağı', '❄️'], 95: ['Fırtına', '⛈️'], 96: ['Dolulu fırtına', '⛈️'], 99: ['Dolulu fırtına', '⛈️'] };
+  const w = (c) => WMO[c] || ['-', '🌡️'];
+  try {
+    const p = new URLSearchParams({ latitude: q.lat, longitude: q.lon, timezone: 'Europe/Istanbul', forecast_days: '5',
+      current: 'temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m',
+      daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max' });
+    const d = await (await fetch(`https://api.open-meteo.com/v1/forecast?${p}`)).json();
+    const c = d.current, dl = d.daily;
+    const day = (t) => new Date(t).toLocaleDateString('tr-TR', { weekday: 'short', day: 'numeric', month: 'short' });
+    box.innerHTML = `<h2>Hava durumu (episantr)</h2><div class="row" style="gap:20px;align-items:stretch">
+      <div class="stat" style="min-width:200px"><div style="font-size:2rem">${w(c.weather_code)[1]} ${Math.round(c.temperature_2m)} °C</div>
+        <span>${w(c.weather_code)[0]} · hissedilen ${Math.round(c.apparent_temperature)} °C · nem %${c.relative_humidity_2m} · rüzgâr ${Math.round(c.wind_speed_10m)} km/sa</span></div>
+      ${dl.time.map((t, i) => `<div class="stat" style="text-align:center;min-width:100px"><span>${day(t)}</span><div style="font-size:1.5rem">${w(dl.weather_code[i])[1]}</div>
+        <b style="font-size:1rem">${Math.round(dl.temperature_2m_min[i])}° / ${Math.round(dl.temperature_2m_max[i])}°</b><span>${dl.precipitation_sum[i]} mm · ${Math.round(dl.wind_speed_10m_max[i])} km/sa</span></div>`).join('')}
+    </div><p class="muted" style="margin-bottom:0">Kaynak: Open-Meteo, anlık veri. ${Math.min(...dl.temperature_2m_min) <= 0 ? '<b style="color:var(--danger)">Don riski: gece sıcaklığı sıfırın altına iniyor.</b>' : ''}</p>`;
+  } catch {
+    box.innerHTML = `<h2>Hava durumu (episantr)</h2><div style="white-space:pre-wrap">${esc(v.havaTahmini || 'Hava durumu alınamadı.')}</div>`;
+  }
+})();
+
+if (window.matchMedia('(max-width: 720px)').matches) $('#top').style.gridTemplateColumns = '1fr';
+
+$('#main').addEventListener('click', async (e) => {
+  const d = e.target.dataset.doc;
+  if (!d) return;
+  e.target.textContent = 'Hazırlanıyor…';
+  const f = await api('/api/forms', { method: 'POST', body: { fromId: id, doc: d, ekip, rota } });
+  rememberDoc({ ...f, key: f.editKey });
+  location.href = `/form.html?id=${f.id}`;
+});
+
+if (q && window.L) {
+  const map = L.map('map').setView([q.lat, q.lon], 8);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }).addTo(map);
+  L.circle([q.lat, q.lon], { radius: 50000, color: '#c2410c', weight: 1, fillOpacity: 0.08 }).addTo(map);
+  L.circleMarker([q.lat, q.lon], { radius: 9, color: '#fff', weight: 2, fillColor: '#c2410c', fillOpacity: 1 })
+    .addTo(map).bindPopup(`<b>Episantr</b><br>${esc(q.region)}<br>${q.magType} ${q.mag} · ${q.depth} km`).openPopup();
+  const b = base;
+  if (b && isFinite(b.lat)) {
+    L.circleMarker([b.lat, b.lon], { radius: 7, color: '#fff', weight: 2, fillColor: '#1d4ed8', fillOpacity: 1 }).addTo(map).bindPopup(`Ekip üssü: ${esc(ekip.ekipUssu || '')}`);
+    L.polyline([[b.lat, b.lon], [q.lat, q.lon]], { color: '#1d4ed8', dashArray: '6 6', weight: 2 }).addTo(map);
+    map.fitBounds([[b.lat, b.lon], [q.lat, q.lon]], { padding: [30, 30] });
+    // Ücretsiz OSRM ile karayolu rotası (demo sunucusu: düşük hacimli kullanım içindir)
+    try {
+      const u = `https://router.project-osrm.org/route/v1/driving/${b.lon},${b.lat};${q.lon},${q.lat}?overview=simplified&geometries=geojson`;
+      const r = (await (await fetch(u)).json()).routes?.[0];
+      if (r) {
+        const h = Math.floor(r.duration / 3600), m = Math.round((r.duration % 3600) / 60);
+        rota = `Karayolu ${Math.round(r.distance / 1000)} km, yaklaşık ${h} sa ${m} dk (OSRM, trafik ve hasar hariç)`;
+        L.geoJSON(r.geometry, { style: { color: '#1d4ed8', weight: 4, opacity: 0.8 } }).addTo(map);
+        $('.stats').insertAdjacentHTML('beforeend', `<div class="stat"><b>${Math.round(r.distance / 1000)} km · ${h} sa ${m} dk</b><span>Üsten karayolu (OSRM)</span></div>`);
+      }
+    } catch { /* rota alınamazsa kuş uçuşu kalır */ }
+  }
+}
+</script></body></html>

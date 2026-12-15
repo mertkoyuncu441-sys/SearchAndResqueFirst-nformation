@@ -1,0 +1,14 @@
+<HTML><HEAD><META http-equiv="Content-Type" content="text/html; charset=windows-1254"></HEAD><BODY><pre>
+                    BOGAZICI UNIVERSITESI KANDILLI RASATHANESI VE DEPREM ARASTIRMA ENSTITUSU
+                         BOLGESEL DEPREM-TSUNAMI IZLEME VE DEGERLENDIRME MERKEZI
+                                   SON DEPREMLER (ORNEK VERI - TEST ICIN)
+
+Tarih      Saat      Enlem(N)  Boylam(E) Derinlik(km)  MD   ML   Mw    Yer                                             Çözüm Niteliği
+---------- --------  --------  -------   ----------    ------------    --------------                                  --------------
+2026.12.15 11:42:10  39.0731   28.9905        9.8      -.-  5.3  5.1   NASA-SIMAV (KUTAHYA)                              İlksel
+2026.12.15 11:40:02  39.0712   28.9871       10.2      -.-  3.1  -.-   NASA-SIMAV (KUTAHYA)                              İlksel
+2026.12.15 09:12:44  36.1200   27.5310       12.0      -.-  2.4  -.-   AKDENIZ                                           İlksel
+2026.12.14 22:05:33  39.1022   29.0201        8.1      -.-  4.2  -.-   SIMAV (KUTAHYA)                                   REVIZE01 (2026.12.14 22:12:01)
+2026.12.14 18:31:00  40.7612   29.9410        7.4      -.-  1.9  -.-   IZMIT KORFEZI (MARMARA DENIZI)                    İlksel
+2026.12.13 03:14:15  38.2010   37.1990        6.0      -.-  5.0  -.-   GOKSUN (KAHRAMANMARAS)                            İlksel
+</pre></BODY></HTML>

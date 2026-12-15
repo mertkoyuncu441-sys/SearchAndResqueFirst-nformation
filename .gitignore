@@ -1,0 +1,11 @@
+node_modules/
+# Çalışma verisi (sunucuda oluşur)
+data/state.json
+data/forms/
+data/uploads/*
+!data/uploads/kutahya-*.jpg
+# Gizli bilgiler
+.env
+.env.*
+*-ekip-profili*.json
+ekip-profili*.json

@@ -1,0 +1,460 @@
+[
+  {
+    "plaka": 1,
+    "ad": "Adana",
+    "bilgi": {}
+  },
+  {
+    "plaka": 2,
+    "ad": "Adıyaman",
+    "bilgi": {}
+  },
+  {
+    "plaka": 3,
+    "ad": "Afyonkarahisar",
+    "bilgi": {}
+  },
+  {
+    "plaka": 4,
+    "ad": "Ağrı",
+    "bilgi": {}
+  },
+  {
+    "plaka": 5,
+    "ad": "Amasya",
+    "bilgi": {}
+  },
+  {
+    "plaka": 6,
+    "ad": "Ankara",
+    "bilgi": {}
+  },
+  {
+    "plaka": 7,
+    "ad": "Antalya",
+    "bilgi": {}
+  },
+  {
+    "plaka": 8,
+    "ad": "Artvin",
+    "bilgi": {}
+  },
+  {
+    "plaka": 9,
+    "ad": "Aydın",
+    "bilgi": {}
+  },
+  {
+    "plaka": 10,
+    "ad": "Balıkesir",
+    "bilgi": {}
+  },
+  {
+    "plaka": 11,
+    "ad": "Bilecik",
+    "bilgi": {}
+  },
+  {
+    "plaka": 12,
+    "ad": "Bingöl",
+    "bilgi": {}
+  },
+  {
+    "plaka": 13,
+    "ad": "Bitlis",
+    "bilgi": {}
+  },
+  {
+    "plaka": 14,
+    "ad": "Bolu",
+    "bilgi": {}
+  },
+  {
+    "plaka": 15,
+    "ad": "Burdur",
+    "bilgi": {}
+  },
+  {
+    "plaka": 16,
+    "ad": "Bursa",
+    "bilgi": {}
+  },
+  {
+    "plaka": 17,
+    "ad": "Çanakkale",
+    "bilgi": {}
+  },
+  {
+    "plaka": 18,
+    "ad": "Çankırı",
+    "bilgi": {}
+  },
+  {
+    "plaka": 19,
+    "ad": "Çorum",
+    "bilgi": {}
+  },
+  {
+    "plaka": 20,
+    "ad": "Denizli",
+    "bilgi": {}
+  },
+  {
+    "plaka": 21,
+    "ad": "Diyarbakır",
+    "bilgi": {}
+  },
+  {
+    "plaka": 22,
+    "ad": "Edirne",
+    "bilgi": {}
+  },
+  {
+    "plaka": 23,
+    "ad": "Elazığ",
+    "bilgi": {}
+  },
+  {
+    "plaka": 24,
+    "ad": "Erzincan",
+    "bilgi": {}
+  },
+  {
+    "plaka": 25,
+    "ad": "Erzurum",
+    "bilgi": {}
+  },
+  {
+    "plaka": 26,
+    "ad": "Eskişehir",
+    "bilgi": {}
+  },
+  {
+    "plaka": 27,
+    "ad": "Gaziantep",
+    "bilgi": {}
+  },
+  {
+    "plaka": 28,
+    "ad": "Giresun",
+    "bilgi": {}
+  },
+  {
+    "plaka": 29,
+    "ad": "Gümüşhane",
+    "bilgi": {}
+  },
+  {
+    "plaka": 30,
+    "ad": "Hakkâri",
+    "bilgi": {}
+  },
+  {
+    "plaka": 31,
+    "ad": "Hatay",
+    "bilgi": {}
+  },
+  {
+    "plaka": 32,
+    "ad": "Isparta",
+    "bilgi": {}
+  },
+  {
+    "plaka": 33,
+    "ad": "Mersin",
+    "bilgi": {}
+  },
+  {
+    "plaka": 34,
+    "ad": "İstanbul",
+    "bilgi": {}
+  },
+  {
+    "plaka": 35,
+    "ad": "İzmir",
+    "bilgi": {}
+  },
+  {
+    "plaka": 36,
+    "ad": "Kars",
+    "bilgi": {}
+  },
+  {
+    "plaka": 37,
+    "ad": "Kastamonu",
+    "bilgi": {}
+  },
+  {
+    "plaka": 38,
+    "ad": "Kayseri",
+    "bilgi": {}
+  },
+  {
+    "plaka": 39,
+    "ad": "Kırklareli",
+    "bilgi": {}
+  },
+  {
+    "plaka": 40,
+    "ad": "Kırşehir",
+    "bilgi": {}
+  },
+  {
+    "plaka": 41,
+    "ad": "Kocaeli",
+    "bilgi": {}
+  },
+  {
+    "plaka": 42,
+    "ad": "Konya",
+    "bilgi": {}
+  },
+  {
+    "plaka": 43,
+    "ad": "Kütahya",
+    "bilgi": {
+      "nufus": "571.078 (Merkez 275.111, Tavşanlı 101.130, Simav 60.886, Gediz 49.240)",
+      "yuzolcumu": "11.875 km² (Merkez 2.470 km²)",
+      "rakim": "Ort. 1200 m (Merkez 970 m)",
+      "fayHatlari": "Aktif deprem kuşağında, Batı Anadolu fay sistemi üzerinde. Simav ve Gediz fay hatları çevresi orta ve yüksek sismik hareketliliğe sahip. Yerleşim yerleri fay hatlarına yakın.",
+      "onemliDepremler": "1970 Gediz: 7,2 M, ~1000 vefat, binlerce binada ağır hasar\n2011 Simav: 5,8 M, 9 km derinlik, 2 vefat, birçok yapı hasarlı\n25 Nisan 2025 Simav: 4,6 M, 9,2 km\n28 Eylül 2025 Yemişli/Simav: 5,4 M, 8,4 km\n9 Ekim 2025 Simav: 4,9 M, 12,1 km",
+      "arazi": "Dağ ve yaylaların ağırlıkta olduğu coğrafya (%57,5 dağ, %11 ova, %31,5 plato). 11 jeotermal alan, zengin termal su kaynakları.",
+      "kirsalKentsel": "Nüfusun %86'sı kent kategorisindeki yerlerde yaşıyor (TÜİK, 20 bin üstü). Merkezde kentleşme oranı %75.",
+      "arazOrtusu": "Topraklarının %53'ü orman",
+      "bolgeRiskleri": "Taşkın ve orman yangını riski. Kültürel yapılar: Gediz, Simav, Emet ve Altıntaş'ta antik yerleşim kalıntıları.",
+      "iklim": "Karasal iklim; kışlar soğuk, yazlar sıcak, baharda yağış. Yıl içi ortalama sıcaklık -3 ile 29 °C.",
+      "yapiKarakteristigi": "Merkezde 1999 öncesi yönetmeliklere göre yapılmış yapı stoku fazla; kentsel dönüşüm sürüyor. Kentte ~37 bin bina, ~20 bini hakkında bilgi yok (İnşaat Odası). Kat yükseklikleri 2,80 m (olması gereken 3,60 m). Dış cephelerde yangın yönetmeliği çoğunlukla uygulanmamış.\nYapı kullanma izinli bina: 15.835, daire: 78.193 (2002–2020)\nYapı ruhsatlı bina: 16.640, daire: 82.975",
+      "enYakinIller": "Eskişehir (80 km), Afyonkarahisar (90 km). Ankara 300 km.",
+      "karayolu": "Ankara–Polatlı–Afyon–Kütahya: 320 km, 3,5–4 saat, D650\nAnkara–Polatlı–Sivrihisar–Eskişehir–Kütahya: 314 km, 4 saat, D200 (Eskişehir–Kütahya 78 km)\nMerkeze ulaşan yollar: D230, D650",
+      "havaalani": "Zafer Havalimanı",
+      "demiryolu": "Eskişehir YHT bağlantısı",
+      "kopruTunel": "Doğancı tüneli (Bursa–Kütahya)",
+      "cezaevleri": "T tipi kapalı ve açık cezaevi var.",
+      "toplanmaAlanlari": "https://kutahya.afad.gov.tr/kutahya-il-merkezi-toplanma-alanlari",
+      "hayvanHastalik": "Bölgede şap salgını bildirilmiş (Ocak 2026)"
+    },
+    "kaynak": "GEA Kütahya Depremi örnek belgesi (V7, Ocak 2026)",
+    "gorseller": [
+      {
+        "bolum": "bolge",
+        "baslik": "Kütahya ve çevresinin jeoloji haritası",
+        "src": "/uploads/kutahya-jeoloji.jpg"
+      },
+      {
+        "bolum": "bolge",
+        "baslik": "Fay hatları (aktif, kuvaterner, olası)",
+        "src": "/uploads/kutahya-faylar.jpg"
+      },
+      {
+        "bolum": "bolge",
+        "baslik": "Kütahya coğrafi haritası",
+        "src": "/uploads/kutahya-cografi.jpg"
+      },
+      {
+        "bolum": "ulasim",
+        "baslik": "Ankara – Eskişehir – Kütahya güzergâhı",
+        "src": "/uploads/kutahya-rota-eskisehir.jpg"
+      },
+      {
+        "bolum": "ulasim",
+        "baslik": "Ankara – Afyon – Kütahya güzergâhı",
+        "src": "/uploads/kutahya-rota-afyon.jpg"
+      },
+      {
+        "bolum": "saglik",
+        "baslik": "Kütahya kamu ve özel hastaneler",
+        "src": "/uploads/kutahya-hastaneler.jpg"
+      }
+    ]
+  },
+  {
+    "plaka": 44,
+    "ad": "Malatya",
+    "bilgi": {}
+  },
+  {
+    "plaka": 45,
+    "ad": "Manisa",
+    "bilgi": {}
+  },
+  {
+    "plaka": 46,
+    "ad": "Kahramanmaraş",
+    "bilgi": {}
+  },
+  {
+    "plaka": 47,
+    "ad": "Mardin",
+    "bilgi": {}
+  },
+  {
+    "plaka": 48,
+    "ad": "Muğla",
+    "bilgi": {}
+  },
+  {
+    "plaka": 49,
+    "ad": "Muş",
+    "bilgi": {}
+  },
+  {
+    "plaka": 50,
+    "ad": "Nevşehir",
+    "bilgi": {}
+  },
+  {
+    "plaka": 51,
+    "ad": "Niğde",
+    "bilgi": {}
+  },
+  {
+    "plaka": 52,
+    "ad": "Ordu",
+    "bilgi": {}
+  },
+  {
+    "plaka": 53,
+    "ad": "Rize",
+    "bilgi": {}
+  },
+  {
+    "plaka": 54,
+    "ad": "Sakarya",
+    "bilgi": {}
+  },
+  {
+    "plaka": 55,
+    "ad": "Samsun",
+    "bilgi": {}
+  },
+  {
+    "plaka": 56,
+    "ad": "Siirt",
+    "bilgi": {}
+  },
+  {
+    "plaka": 57,
+    "ad": "Sinop",
+    "bilgi": {}
+  },
+  {
+    "plaka": 58,
+    "ad": "Sivas",
+    "bilgi": {}
+  },
+  {
+    "plaka": 59,
+    "ad": "Tekirdağ",
+    "bilgi": {}
+  },
+  {
+    "plaka": 60,
+    "ad": "Tokat",
+    "bilgi": {}
+  },
+  {
+    "plaka": 61,
+    "ad": "Trabzon",
+    "bilgi": {}
+  },
+  {
+    "plaka": 62,
+    "ad": "Tunceli",
+    "bilgi": {}
+  },
+  {
+    "plaka": 63,
+    "ad": "Şanlıurfa",
+    "bilgi": {}
+  },
+  {
+    "plaka": 64,
+    "ad": "Uşak",
+    "bilgi": {}
+  },
+  {
+    "plaka": 65,
+    "ad": "Van",
+    "bilgi": {}
+  },
+  {
+    "plaka": 66,
+    "ad": "Yozgat",
+    "bilgi": {}
+  },
+  {
+    "plaka": 67,
+    "ad": "Zonguldak",
+    "bilgi": {}
+  },
+  {
+    "plaka": 68,
+    "ad": "Aksaray",
+    "bilgi": {}
+  },
+  {
+    "plaka": 69,
+    "ad": "Bayburt",
+    "bilgi": {}
+  },
+  {
+    "plaka": 70,
+    "ad": "Karaman",
+    "bilgi": {}
+  },
+  {
+    "plaka": 71,
+    "ad": "Kırıkkale",
+    "bilgi": {}
+  },
+  {
+    "plaka": 72,
+    "ad": "Batman",
+    "bilgi": {}
+  },
+  {
+    "plaka": 73,
+    "ad": "Şırnak",
+    "bilgi": {}
+  },
+  {
+    "plaka": 74,
+    "ad": "Bartın",
+    "bilgi": {}
+  },
+  {
+    "plaka": 75,
+    "ad": "Ardahan",
+    "bilgi": {}
+  },
+  {
+    "plaka": 76,
+    "ad": "Iğdır",
+    "bilgi": {}
+  },
+  {
+    "plaka": 77,
+    "ad": "Yalova",
+    "bilgi": {}
+  },
+  {
+    "plaka": 78,
+    "ad": "Karabük",
+    "bilgi": {}
+  },
+  {
+    "plaka": 79,
+    "ad": "Kilis",
+    "bilgi": {}
+  },
+  {
+    "plaka": 80,
+    "ad": "Osmaniye",
+    "bilgi": {}
+  },
+  {
+    "plaka": 81,
+    "ad": "Düzce",
+    "bilgi": {}
+  }
+]

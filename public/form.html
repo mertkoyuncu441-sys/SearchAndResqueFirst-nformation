@@ -1,0 +1,80 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Form · Ön-Görev Formu</title><link rel="stylesheet" href="/css/app.css"><link rel="icon" href="data:,">
+<script src="/vendor/pdfmake.min.js"></script><script src="/vendor/vfs_fonts.js"></script></head>
+<body><main>
+  <div class="toolbar">
+    <input id="title" class="grow" style="font-weight:600;font-size:1.05rem;max-width:520px">
+    <button class="primary" id="pdf">PDF indir</button>
+    <button id="copyall">Tümünü kopyala</button>
+    <button id="team">Ekip profilimi yeniden çek</button>
+    <button id="share" hidden>Düzenleme bağlantısını kopyala</button>
+    <span class="saved" id="saved"></span>
+  </div>
+  <div class="card muted" id="meta"></div>
+  <div id="form"></div>
+</main>
+<script type="module">
+import { $, api, esc, header, toast, copy, valueText, trDateTime, getProfile, docKey, rememberDoc, editLink } from '/js/common.js';
+import { DOCS, TEAM_KEYS, docSections } from '/js/schema.js';
+import { renderForm } from '/js/formview.js';
+import { downloadPdf } from '/js/pdf.js';
+header('');
+const id = new URLSearchParams(location.search).get('id');
+window.addEventListener('hashchange', () => location.reload());
+const hashKey = new URLSearchParams(location.hash.slice(1)).get('k');
+const key = hashKey || docKey(id);
+const form = await api(`/api/forms/${id}`, { key });
+const editable = form.canEdit;
+if (hashKey && editable) { rememberDoc({ ...form, key: hashKey }); history.replaceState(null, '', location.pathname + location.search); }
+document.title = `${form.title} · Ön-Görev Formu`;
+$('#title').value = form.title;
+const SECTIONS = docSections(form.doc);
+const docDef = DOCS.find((d) => d.id === form.doc);
+const parent = form.parentId || (form.quake ? form.id : null);
+const q = form.quake;
+$('#meta').innerHTML = (docDef ? `<b>${docDef.icon} ${esc(docDef.title)}</b> · yalnızca bu belgenin bölümleri gösteriliyor. ` : '')
+  + (parent ? `<a href="/deprem.html?id=${parent}">← Deprem sayfasına dön</a><br>` : '') + (q
+  ? `Kandilli kaydından otomatik oluşturuldu: <b>${esc(q.region)}</b>, ${q.magType} ${q.mag}, ${q.date.split('-').reverse().join('.')} ${q.time} TSİ.`
+    + (form.revisions?.length ? ` Kandilli bu depremi ${form.revisions.length} kez revize etti (son: ${q.magType} ${q.mag}); afet bölümünü kontrol edin.` : '')
+    + ` Boş alanları ekip doldurur; il bilgileri "Genel bilgiler" sayfasından gelir.`
+  : `Manuel oluşturuldu${form.il ? ` (${esc(form.il)})` : ''}. Oluşturma: ${trDateTime(form.createdAt)}`)
+  + (editable ? '' : `<div style="margin-top:8px;color:var(--warn)"><b>Salt okunur.</b> ${form.parentId
+      ? 'Bu belge başka birine ait. Kendi belgenizi oluşturmak için deprem sayfasından bir belge seçin.'
+      : 'Bu deprem ana kaydıdır; yalnızca yönetici düzenleyebilir. Kendi belgeniz için deprem sayfasından bir belge seçin.'} PDF indirebilir ve kopyalayabilirsiniz.</div>`);
+
+let timer;
+const save = () => {
+  $('#saved').textContent = 'Kaydediliyor…';
+  clearTimeout(timer);
+  timer = setTimeout(async () => {
+    try {
+      await api(`/api/forms/${id}`, { method: 'PUT', key, body: { title: $('#title').value, values: form.values } });
+      $('#saved').textContent = 'Kaydedildi';
+    } catch (e) { $('#saved').textContent = ''; toast(e.message); }
+  }, 600);
+};
+const draw = () => {
+  renderForm($('#form'), SECTIONS, form.values, save);
+  if (!editable) {
+    $('#form').classList.add('readonly');
+    $('#form').querySelectorAll('input, textarea').forEach((el) => { el.readOnly = true; });
+  }
+};
+draw();
+$('#title').readOnly = !editable;
+$('#team').hidden = !editable || !form.parentId;
+$('#share').hidden = !editable || !form.parentId;
+$('#share').onclick = () => copy(editLink(id, key), 'Düzenleme bağlantısı kopyalandı. Bağlantıya sahip olan bu belgeyi düzenleyebilir.');
+$('#title').oninput = save;
+$('#pdf').onclick = () => downloadPdf({ ...form, title: $('#title').value });
+$('#copyall').onclick = () => copy(SECTIONS.map((s) => `## ${s.title}\n` + s.fields.map((f) => `${f.label}: ${valueText(f, form.values[f.key])}`).join('\n')).join('\n\n'), 'Tüm form kopyalandı');
+$('#team').onclick = async () => {
+  const ekip = getProfile();
+  if (!ekip.ekipAdi) { toast('Önce "Ekip profilim" sayfasını doldurun'); return; }
+  for (const k of TEAM_KEYS) if (ekip[k] != null) form.values[k] = structuredClone(ekip[k]);
+  const teamImgs = (ekip.gorseller || []).filter((g) => g.src?.startsWith('/uploads/'));
+  const kept = (form.values.gorseller || []).filter((g) => !teamImgs.some((t) => t.src === g.src));
+  form.values.gorseller = [...kept, ...teamImgs.map((g) => ({ ...g }))];
+  const el = $('#form'); const fresh = el.cloneNode(false); el.replaceWith(fresh); draw(); save(); toast('Ekip bilgileri güncellendi');
+};
+</script></body></html>

@@ -1,0 +1,4 @@
+node_modules
+data/forms
+data/state.json
+deploy

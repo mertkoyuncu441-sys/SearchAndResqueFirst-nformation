@@ -1,0 +1,26 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Belgelerim · Ön-Görev Formu</title><link rel="stylesheet" href="/css/app.css"><link rel="icon" href="data:,"></head>
+<body><main>
+  <div class="card"><h1>Belgelerim</h1>
+    <p class="muted">Bu tarayıcıda oluşturduğunuz belgeler. Her belgenin <b>düzenleme bağlantısı</b> vardır: bağlantıya sahip olan belgeyi düzenleyebilir. Başka bir cihazdan ya da ekip arkadaşınızla birlikte çalışmak için bağlantıyı kopyalayıp paylaşın. Tarayıcı verilerini silerseniz liste kaybolur; önemli belgelerin bağlantısını saklayın.</p>
+  </div>
+  <div class="card"><table><thead><tr><th>Belge</th><th>Oluşturma</th><th></th></tr></thead><tbody id="list"></tbody></table></div>
+</main>
+<script type="module">
+import { $, esc, header, myDocs, forgetDoc, editLink, copy, trDateTime } from '/js/common.js';
+header('/belgelerim.html');
+function draw() {
+  $('#list').innerHTML = myDocs().map((d) => `<tr>
+    <td><a href="/form.html?id=${d.id}">${esc(d.title)}</a>${d.parentId ? ` · <a class="muted" href="/deprem.html?id=${d.parentId}">deprem sayfası</a>` : ''}</td>
+    <td>${trDateTime(d.createdAt)}</td>
+    <td class="row" style="justify-content:flex-end"><button class="small" data-link="${d.id}">Düzenleme bağlantısını kopyala</button>
+      <button class="small" data-forget="${d.id}">Listeden çıkar</button></td></tr>`).join('')
+    || '<tr><td colspan="3" class="muted">Henüz belge yok. Bir deprem sayfasından belge seçerek başlayın.</td></tr>';
+}
+$('#list').onclick = (e) => {
+  const { link, forget } = e.target.dataset;
+  if (link) copy(editLink(link, myDocs().find((d) => d.id === link).key), 'Düzenleme bağlantısı kopyalandı');
+  if (forget && confirm('Belge bu listeden çıkarılsın mı? Bağlantısı yoksa bir daha düzenleyemezsiniz.')) { forgetDoc(forget); draw(); }
+};
+draw();
+</script></body></html>

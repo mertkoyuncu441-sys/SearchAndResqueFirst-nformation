@@ -1,0 +1,58 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genel bilgiler · Ön-Görev Formu</title><link rel="stylesheet" href="/css/app.css"><link rel="icon" href="data:,"></head>
+<body><main>
+  <div class="card"><h1>Genel bilgiler</h1>
+    <p class="muted">Kendi formunuzu doldururken buradaki bilgileri tek tıkla kopyalayabilirsiniz. İl bilgileri ve görselleri (haritalar vb.) bir kez girilir, o ildeki her depremde deprem sayfasına ve formlara otomatik eklenir.</p>
+    <div class="row"><select id="il" style="max-width:260px"></select>
+      <button id="edit">Düzenle</button><button id="copyIl">İlin tüm bilgilerini kopyala</button>
+      <span class="muted" id="kaynak"></span></div>
+  </div>
+  <div class="card" id="ilCard"></div>
+  <div class="card"><div class="row"><h2 class="grow">Ülke bilgisi (Türkiye)</h2><button id="copyUlke">Tümünü kopyala</button></div><div id="ulke"></div></div>
+</main>
+<script type="module">
+import { $, api, esc, header, copy, status } from '/js/common.js';
+import { SCHEMA, TURKIYE } from '/js/schema.js';
+import { galleryHtml, bindGallery } from '/js/images.js';
+header('/bilgi.html');
+const PROVINCE_SECTIONS = ['guvenlik', 'bolge', 'ulasim', 'saglik'];
+const fields = SCHEMA.filter((s) => PROVINCE_SECTIONS.includes(s.id)).map((s) => ({ ...s, fields: s.fields.filter((f) => f.type !== 'table') }));
+const all = SCHEMA.flatMap((s) => s.fields);
+const iller = await api('/api/iller');
+const sel = $('#il');
+sel.innerHTML = iller.map((i) => `<option value="${i.plaka}">${String(i.plaka).padStart(2, '0')} · ${esc(i.ad)}${Object.keys(i.bilgi || {}).length ? ' ✓' : ''}</option>`).join('');
+sel.value = new URLSearchParams(location.search).get('il') || 43;
+let editing = false;
+const il = () => iller.find((i) => String(i.plaka) === sel.value);
+const kv = (label, v, key) => `<div class="kv"><div class="k">${esc(label)}</div>
+  ${editing ? `<textarea data-k="${key}" rows="2">${esc(v)}</textarea>` : `<div class="v ${v ? '' : 'empty'}">${v ? esc(v) : 'Bilgi girilmemiş'}</div>`}
+  <div>${v && !editing ? `<button class="small" data-c="${key}">Kopyala</button>` : ''}</div></div>`;
+function draw() {
+  const x = il();
+  $('#kaynak').textContent = x.kaynak ? `Kaynak: ${x.kaynak}` : '';
+  $('#edit').textContent = editing ? 'Kaydet' : 'Düzenle';
+  $('#ilCard').innerHTML = `<h2>${esc(x.ad)}</h2>` + fields.map((s) => `<h3 class="muted" style="margin:14px 0 4px">${esc(s.title)}</h3>` +
+    s.fields.map((f) => kv(f.label, x.bilgi?.[f.key], f.key)).join('')
+    + `<div id="g-${s.id}" style="margin-top:10px">${galleryHtml(x.gorseller, s.id, { editable: editing })}</div>`).join('')
+    + (editing ? kv('Kaynak', x.kaynak, '__kaynak') : '');
+}
+const holder = { get gorseller() { return (il().gorseller ||= []); } };
+bindGallery($('#ilCard'), holder, () => {}, () => fields.forEach((s) => { $(`#g-${s.id}`).innerHTML = galleryHtml(il().gorseller, s.id, { editable: editing }); }));
+$('#ilCard').onclick = (e) => { const k = e.target.dataset.c; if (k) copy(il().bilgi[k]); };
+$('#edit').onclick = async () => {
+  if (editing) {
+    const x = il(); const b = {};
+    let kaynak = x.kaynak;
+    document.querySelectorAll('#ilCard textarea[data-k]').forEach((t) => { if (t.dataset.k === '__kaynak') kaynak = t.value; else if (t.value.trim()) b[t.dataset.k] = t.value.trim(); });
+    Object.assign(x, await api(`/api/iller/${x.plaka}`, { method: 'PUT', body: { bilgi: b, kaynak, gorseller: x.gorseller || [] } }));
+  }
+  editing = !editing; draw();
+};
+$('#copyIl').onclick = () => { const x = il(); copy(Object.entries(x.bilgi || {}).map(([k, v]) => `${all.find((f) => f.key === k)?.label || k}: ${v}`).join('\n'), `${x.ad} bilgileri kopyalandı`); };
+sel.onchange = () => { editing = false; draw(); };
+$('#ulke').innerHTML = Object.entries(TURKIYE).map(([k, v]) => `<div class="kv"><div class="k">${esc(all.find((f) => f.key === k).label)}</div><div class="v">${esc(v)}</div><div><button class="small" data-u="${k}">Kopyala</button></div></div>`).join('');
+$('#ulke').onclick = (e) => { const k = e.target.dataset.u; if (k) copy(TURKIYE[k]); };
+$('#copyUlke').onclick = () => copy(Object.entries(TURKIYE).map(([k, v]) => `${all.find((f) => f.key === k).label}: ${v}`).join('\n'));
+$('#edit').hidden = !(await status()).admin;
+draw();
+</script></body></html>

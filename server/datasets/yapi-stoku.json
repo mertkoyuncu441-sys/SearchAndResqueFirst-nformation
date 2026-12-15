@@ -1,0 +1,1484 @@
+{
+ "kaynak": "TÜİK, Bina ve Konut Nitelikleri Araştırması 2021 (il düzeyi, hanehalkı sayısı)",
+ "url": "http://biruni.tuik.gov.tr/medas/?kn=155&locale=tr",
+ "not": "Değerler bina sayısı değil, o binalarda yaşayan hanehalkı sayısıdır. Veriler 2021 yılına aittir (6 Şubat 2023 depremleri öncesi).",
+ "iller": {
+  "Adana": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %55,3 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 82.344 · 1981-2000 220.496 · 2001 ve sonrası 244.668 · bilinmeyen 85.367",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %48,7 · 3-5 katlı %18 · 6 ve üzeri katlı %33,3",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Adıyaman": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %38,2 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 13.547 · 1981-2000 36.586 · 2001 ve sonrası 81.271 · bilinmeyen 23.896",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %52,6 · 3-5 katlı %24,9 · 6 ve üzeri katlı %22,5",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Afyonkarahisar": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %52,7 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 30.474 · 1981-2000 64.252 · 2001 ve sonrası 85.170 · bilinmeyen 38.453",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %55,7 · 3-5 katlı %35,1 · 6 ve üzeri katlı %9,2",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Aksaray": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %46,5 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 16.734 · 1981-2000 39.811 · 2001 ve sonrası 64.989 · bilinmeyen 1.485",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %45,9 · 3-5 katlı %24,8 · 6 ve üzeri katlı %29,2",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Amasya": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %52,4 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 14.754 · 1981-2000 38.283 · 2001 ve sonrası 48.270 · bilinmeyen 8.162",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %42 · 3-5 katlı %34,4 · 6 ve üzeri katlı %23,6",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Ankara": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %40,7 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 192.900 · 1981-2000 510.480 · 2001 ve sonrası 1.023.530 · bilinmeyen 147.184",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %7,1 · 3-5 katlı %33,9 · 6 ve üzeri katlı %59",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Antalya": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %39,2 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 63.422 · 1981-2000 231.300 · 2001 ve sonrası 457.043 · bilinmeyen 106.342",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %25,6 · 3-5 katlı %42,4 · 6 ve üzeri katlı %32",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Ardahan": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %45,1 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 5.809 · 1981-2000 4.403 · 2001 ve sonrası 12.451 · bilinmeyen 6.006",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %77,1 · 3-5 katlı %10 · 6 ve üzeri katlı %12,8",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Artvin": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %55,5 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 13.722 · 1981-2000 14.492 · 2001 ve sonrası 22.596 · bilinmeyen 8.037",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %40,6 · 3-5 katlı %30 · 6 ve üzeri katlı %29,4",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Aydın": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %56,2 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 66.884 · 1981-2000 132.190 · 2001 ve sonrası 155.356 · bilinmeyen 37.029",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %39,1 · 3-5 katlı %35,8 · 6 ve üzeri katlı %25,1",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Ağrı": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %35,4 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 10.532 · 1981-2000 21.669 · 2001 ve sonrası 58.638 · bilinmeyen 19.135",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %72,1 · 3-5 katlı %12,1 · 6 ve üzeri katlı %15,9",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Balıkesir": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %58,7 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 86.368 · 1981-2000 168.535 · 2001 ve sonrası 178.977 · bilinmeyen 22.313",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %37,3 · 3-5 katlı %49,4 · 6 ve üzeri katlı %13,2",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Bartın": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %63,7 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 13.453 · 1981-2000 26.508 · 2001 ve sonrası 22.786 · bilinmeyen 4.962",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %37,2 · 3-5 katlı %49,8 · 6 ve üzeri katlı %13",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Batman": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %32,7 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 9.278 · 1981-2000 22.716 · 2001 ve sonrası 65.971 · bilinmeyen 26.423",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %35,8 · 3-5 katlı %29,7 · 6 ve üzeri katlı %34,5",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Bayburt": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %50,1 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 5.480 · 1981-2000 6.524 · 2001 ve sonrası 11.975 · bilinmeyen 368",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %50,6 · 3-5 katlı %30,2 · 6 ve üzeri katlı %19,2",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Bilecik": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %47,4 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 12.384 · 1981-2000 18.759 · 2001 ve sonrası 34.566 · bilinmeyen 7.262",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %31,9 · 3-5 katlı %41,9 · 6 ve üzeri katlı %26,1",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Bingöl": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %26,1 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 5.731 · 1981-2000 13.152 · 2001 ve sonrası 53.396 · bilinmeyen 4.180",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %46,3 · 3-5 katlı %28,4 · 6 ve üzeri katlı %25,3",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Bitlis": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %34,2 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 6.496 · 1981-2000 17.079 · 2001 ve sonrası 45.435 · bilinmeyen 10.407",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %56,5 · 3-5 katlı %21 · 6 ve üzeri katlı %22,5",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Bolu": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %50,5 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 15.615 · 1981-2000 33.355 · 2001 ve sonrası 48.044 · bilinmeyen 7.345",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %34,4 · 3-5 katlı %39,3 · 6 ve üzeri katlı %26,4",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Burdur": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %58,1 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 22.097 · 1981-2000 28.433 · 2001 ve sonrası 36.381 · bilinmeyen 9.309",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %52,4 · 3-5 katlı %38,5 · 6 ve üzeri katlı %9,1",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Bursa": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %49,7 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 113.980 · 1981-2000 317.559 · 2001 ve sonrası 436.507 · bilinmeyen 98.719",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %18,3 · 3-5 katlı %54,1 · 6 ve üzeri katlı %27,6",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Denizli": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %51,9 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 49.879 · 1981-2000 121.925 · 2001 ve sonrası 159.055 · bilinmeyen 22.422",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %37 · 3-5 katlı %41,9 · 6 ve üzeri katlı %21,1",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Diyarbakır": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %36,3 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 25.818 · 1981-2000 104.960 · 2001 ve sonrası 229.532 · bilinmeyen 34.558",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %38,4 · 3-5 katlı %12,7 · 6 ve üzeri katlı %49",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Düzce": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %46,8 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 13.552 · 1981-2000 38.834 · 2001 ve sonrası 59.496 · bilinmeyen 7.818",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %49,8 · 3-5 katlı %45,3 · 6 ve üzeri katlı %4,9",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Edirne": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %59,3 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 29.892 · 1981-2000 51.154 · 2001 ve sonrası 55.647 · bilinmeyen 7.454",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %42,9 · 3-5 katlı %29,7 · 6 ve üzeri katlı %27,5",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Elazığ": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %38,9 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 17.396 · 1981-2000 41.103 · 2001 ve sonrası 91.777 · bilinmeyen 23.560",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %34,2 · 3-5 katlı %34,9 · 6 ve üzeri katlı %30,8",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Erzincan": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %49,8 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 11.255 · 1981-2000 21.505 · 2001 ve sonrası 33.061 · bilinmeyen 9.577",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %51,2 · 3-5 katlı %45,6 · 6 ve üzeri katlı %3,2",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Erzurum": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %46,6 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 31.945 · 1981-2000 58.354 · 2001 ve sonrası 103.385 · bilinmeyen 4.178",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %45,3 · 3-5 katlı %17,1 · 6 ve üzeri katlı %37,6",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Eskişehir": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %37 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 34.977 · 1981-2000 68.113 · 2001 ve sonrası 175.788 · bilinmeyen 47.998",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %21,6 · 3-5 katlı %58,7 · 6 ve üzeri katlı %19,7",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Gaziantep": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %38,6 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 34.351 · 1981-2000 135.511 · 2001 ve sonrası 269.876 · bilinmeyen 83.209",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %32,6 · 3-5 katlı %31,2 · 6 ve üzeri katlı %36,2",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Giresun": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %52,5 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 32.471 · 1981-2000 43.044 · 2001 ve sonrası 68.209 · bilinmeyen 20.824",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %36 · 3-5 katlı %33,1 · 6 ve üzeri katlı %30,9",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Gümüşhane": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %48,7 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 10.596 · 1981-2000 10.857 · 2001 ve sonrası 22.615 · bilinmeyen 4.978",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %50,2 · 3-5 katlı %30,2 · 6 ve üzeri katlı %19,6",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Hakkari": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %27,3 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 1.403 · 1981-2000 10.309 · 2001 ve sonrası 31.248 · bilinmeyen 9.612",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %56,7 · 3-5 katlı %29,1 · 6 ve üzeri katlı %14,2",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Hatay": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %48 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 60.710 · 1981-2000 146.509 · 2001 ve sonrası 224.464 · bilinmeyen 17.468",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %46,4 · 3-5 katlı %32,6 · 6 ve üzeri katlı %21",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Isparta": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %56,3 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 30.347 · 1981-2000 48.944 · 2001 ve sonrası 61.607 · bilinmeyen 10.724",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %35,2 · 3-5 katlı %42,6 · 6 ve üzeri katlı %22,2",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Iğdır": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %31,7 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 3.322 · 1981-2000 9.573 · 2001 ve sonrası 27.760 · bilinmeyen 8.730",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %65,4 · 3-5 katlı %14,8 · 6 ve üzeri katlı %19,7",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Kahramanmaraş": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %39,9 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 36.479 · 1981-2000 83.717 · 2001 ve sonrası 181.016 · bilinmeyen 10.247",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %50 · 3-5 katlı %21,7 · 6 ve üzeri katlı %28,3",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Karabük": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %55,9 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 17.551 · 1981-2000 22.150 · 2001 ve sonrası 31.341 · bilinmeyen 13.994",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %30,6 · 3-5 katlı %44,2 · 6 ve üzeri katlı %25,3",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Karaman": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %55,6 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 16.961 · 1981-2000 28.289 · 2001 ve sonrası 36.106",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %37 · 3-5 katlı %41 · 6 ve üzeri katlı %22",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Kars": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %42,3 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 14.770 · 1981-2000 12.405 · 2001 ve sonrası 37.047 · bilinmeyen 8.024",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %65,4 · 3-5 katlı %13 · 6 ve üzeri katlı %21,6",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Kastamonu": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %54,9 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 34.097 · 1981-2000 35.545 · 2001 ve sonrası 57.321 · bilinmeyen 3.388",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %40,8 · 3-5 katlı %31,7 · 6 ve üzeri katlı %27,5",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Kayseri": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %38,9 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 50.806 · 1981-2000 100.589 · 2001 ve sonrası 237.440 · bilinmeyen 35.174",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %22,8 · 3-5 katlı %18,7 · 6 ve üzeri katlı %58,5",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Kilis": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %38,6 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 4.464 · 1981-2000 8.680 · 2001 ve sonrası 20.917 · bilinmeyen 5.959",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %51 · 3-5 katlı %22,7 · 6 ve üzeri katlı %26,3",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Kocaeli": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %47,5 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 59.533 · 1981-2000 204.950 · 2001 ve sonrası 292.196 · bilinmeyen 45.922",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %19,2 · 3-5 katlı %62,9 · 6 ve üzeri katlı %17,8",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Konya": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %47,8 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 115.050 · 1981-2000 202.520 · 2001 ve sonrası 347.203",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %38,9 · 3-5 katlı %32,8 · 6 ve üzeri katlı %28,3",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Kütahya": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %56,9 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 41.956 · 1981-2000 62.677 · 2001 ve sonrası 79.367 · bilinmeyen 8.678",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %38,8 · 3-5 katlı %48,2 · 6 ve üzeri katlı %13",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Kırklareli": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %51,4 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 16.375 · 1981-2000 37.953 · 2001 ve sonrası 51.345 · bilinmeyen 22.786",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %36,8 · 3-5 katlı %41 · 6 ve üzeri katlı %22,2",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Kırıkkale": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %53,1 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 13.620 · 1981-2000 28.745 · 2001 ve sonrası 37.443 · bilinmeyen 11.745",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %36,9 · 3-5 katlı %26,6 · 6 ve üzeri katlı %36,5",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Kırşehir": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %51,4 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 14.885 · 1981-2000 24.065 · 2001 ve sonrası 36.899 · bilinmeyen 833",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %38,6 · 3-5 katlı %26,1 · 6 ve üzeri katlı %35,3",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Malatya": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %46,5 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 32.239 · 1981-2000 64.869 · 2001 ve sonrası 111.603 · bilinmeyen 21.787",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %37,3 · 3-5 katlı %27,3 · 6 ve üzeri katlı %35,3",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Manisa": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %53,8 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 81.849 · 1981-2000 147.796 · 2001 ve sonrası 197.130 · bilinmeyen 48.272",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %42,3 · 3-5 katlı %42,4 · 6 ve üzeri katlı %15,3",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Mardin": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %28,1 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 18.986 · 1981-2000 24.045 · 2001 ve sonrası 109.981 · bilinmeyen 27.343",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %53 · 3-5 katlı %17,5 · 6 ve üzeri katlı %29,4",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Mersin": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %51,1 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 65.162 · 1981-2000 194.159 · 2001 ve sonrası 248.119 · bilinmeyen 68.195",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %38,5 · 3-5 katlı %27,1 · 6 ve üzeri katlı %34,4",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Muğla": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %52,6 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 56.082 · 1981-2000 106.834 · 2001 ve sonrası 146.849 · bilinmeyen 52.522",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %60,1 · 3-5 katlı %36,6 · 6 ve üzeri katlı %3,3",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Muş": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %34,3 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 6.955 · 1981-2000 20.657 · 2001 ve sonrası 52.848 · bilinmeyen 5.997",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %62 · 3-5 katlı %18 · 6 ve üzeri katlı %20",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Nevşehir": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %57,4 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 20.584 · 1981-2000 32.894 · 2001 ve sonrası 39.683 · bilinmeyen 2.780",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %45,5 · 3-5 katlı %33,4 · 6 ve üzeri katlı %21,1",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Niğde": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %46 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 18.607 · 1981-2000 32.529 · 2001 ve sonrası 60.069 · bilinmeyen 1.117",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %47,4 · 3-5 katlı %17,1 · 6 ve üzeri katlı %35,4",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Ordu": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %51,8 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 37.435 · 1981-2000 75.914 · 2001 ve sonrası 105.495 · bilinmeyen 46.500",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %38,1 · 3-5 katlı %43,1 · 6 ve üzeri katlı %18,8",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Osmaniye": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %43,8 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 16.465 · 1981-2000 40.070 · 2001 ve sonrası 72.686 · bilinmeyen 26.979",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %60,6 · 3-5 katlı %16,9 · 6 ve üzeri katlı %22,5",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Rize": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %58,6 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 25.834 · 1981-2000 31.779 · 2001 ve sonrası 40.777 · bilinmeyen 13.038",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %18,9 · 3-5 katlı %37,9 · 6 ve üzeri katlı %43,2",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Sakarya": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %49,6 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 34.484 · 1981-2000 109.427 · 2001 ve sonrası 146.135 · bilinmeyen 22.721",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %46,6 · 3-5 katlı %50,8 · 6 ve üzeri katlı %2,6",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Samsun": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %49,6 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 53.066 · 1981-2000 135.781 · 2001 ve sonrası 191.669 · bilinmeyen 43.552",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %31,1 · 3-5 katlı %33,9 · 6 ve üzeri katlı %35",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Siirt": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %30,7 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 5.007 · 1981-2000 13.789 · 2001 ve sonrası 42.522 · bilinmeyen 6.260",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %45,8 · 3-5 katlı %18,8 · 6 ve üzeri katlı %35,4",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Sinop": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %57 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 16.612 · 1981-2000 20.673 · 2001 ve sonrası 28.118 · bilinmeyen 12.695",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %38,1 · 3-5 katlı %36 · 6 ve üzeri katlı %25,8",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Sivas": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %46,8 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 26.719 · 1981-2000 52.465 · 2001 ve sonrası 90.089 · bilinmeyen 24.213",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %40,5 · 3-5 katlı %28 · 6 ve üzeri katlı %31,5",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Tekirdağ": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %38,9 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 22.356 · 1981-2000 100.940 · 2001 ve sonrası 193.984 · bilinmeyen 31.778",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %20,3 · 3-5 katlı %36,5 · 6 ve üzeri katlı %43,2",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Tokat": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %53,7 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 35.061 · 1981-2000 62.069 · 2001 ve sonrası 83.674 · bilinmeyen 10.908",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %49,7 · 3-5 katlı %29,8 · 6 ve üzeri katlı %20,5",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Trabzon": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %52 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 52.323 · 1981-2000 70.150 · 2001 ve sonrası 112.883 · bilinmeyen 27.984",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %25,3 · 3-5 katlı %35,3 · 6 ve üzeri katlı %39,4",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Tunceli": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %45 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 5.086 · 1981-2000 6.969 · 2001 ve sonrası 14.746 · bilinmeyen 2.805",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %52,8 · 3-5 katlı %19,6 · 6 ve üzeri katlı %27,6",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Uşak": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %54,3 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 25.169 · 1981-2000 37.276 · 2001 ve sonrası 52.629 · bilinmeyen 9.782",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %38,5 · 3-5 katlı %38,7 · 6 ve üzeri katlı %22,8",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Van": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %23,6 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 10.375 · 1981-2000 40.555 · 2001 ve sonrası 164.483 · bilinmeyen 26.092",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %57,2 · 3-5 katlı %23,5 · 6 ve üzeri katlı %19,3",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Yalova": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %50,8 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 8.316 · 1981-2000 34.236 · 2001 ve sonrası 41.258 · bilinmeyen 11.275",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %21,8 · 3-5 katlı %66,8 · 6 ve üzeri katlı %11,4",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Yozgat": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %55 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 23.322 · 1981-2000 46.269 · 2001 ve sonrası 57.016 · bilinmeyen 7.480",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %56,7 · 3-5 katlı %21,7 · 6 ve üzeri katlı %21,6",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Zonguldak": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %67,4 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 44.205 · 1981-2000 72.185 · 2001 ve sonrası 56.274 · bilinmeyen 27.178",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %29,7 · 3-5 katlı %48,3 · 6 ve üzeri katlı %21,9",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Çanakkale": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %52,5 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 40.080 · 1981-2000 65.443 · 2001 ve sonrası 95.363 · bilinmeyen 3.907",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %42,7 · 3-5 katlı %39 · 6 ve üzeri katlı %18,3",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Çankırı": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %50 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 13.304 · 1981-2000 20.000 · 2001 ve sonrası 33.337 · bilinmeyen 1.983",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %46,1 · 3-5 katlı %25,1 · 6 ve üzeri katlı %28,9",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Çorum": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %50 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 24.998 · 1981-2000 49.420 · 2001 ve sonrası 74.309 · bilinmeyen 30.640",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %39,2 · 3-5 katlı %29,9 · 6 ve üzeri katlı %30,8",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "İstanbul": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %50,8 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 493.276 · 1981-2000 1.750.833 · 2001 ve sonrası 2.173.468 · bilinmeyen 337.508",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %5,8 · 3-5 katlı %39,3 · 6 ve üzeri katlı %54,9",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "İzmir": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %55,8 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 214.138 · 1981-2000 555.205 · 2001 ve sonrası 609.038 · bilinmeyen 124.705",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %22,6 · 3-5 katlı %47,7 · 6 ve üzeri katlı %29,7",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Şanlıurfa": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %28,3 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 22.769 · 1981-2000 76.306 · 2001 ve sonrası 251.163 · bilinmeyen 61.183",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %51,8 · 3-5 katlı %21,3 · 6 ve üzeri katlı %26,9",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ],
+  "Şırnak": [
+   "2001 öncesi yapılmış binalarda yaşayan hanehalkı: %20,3 (inşa yılı bilinenler içinde)",
+   "Binanın inşa yılına göre hanehalkı: 1980 ve öncesi 2.476 · 1981-2000 13.493 · 2001 ve sonrası 62.779 · bilinmeyen 16.664",
+   "Kat sayısına göre hanehalkı: 1-2 katlı %54,8 · 3-5 katlı %24 · 6 ve üzeri katlı %21,2",
+   "Not: Değerler bina değil hanehalkı sayısıdır; veri 2021 yılına aittir."
+  ]
+ },
+ "turkiye": [
+  "2001 öncesi binalarda yaşayan hanehalkı %47,8"
+ ],
+ "ham": {
+  "sutunlar": [
+   "1980 ve öncesi",
+   "1981-2000",
+   "2001 ve sonrası",
+   "Bilinmeyen",
+   "Kat 1",
+   "Kat 2",
+   "Kat 3",
+   "Kat 4",
+   "Kat 5",
+   "Kat 6+"
+  ],
+  "iller": {
+   "Adana": [
+    82344,
+    220496,
+    244668,
+    85367,
+    85176,
+    223046,
+    80613,
+    21368,
+    12077,
+    210594
+   ],
+   "Adıyaman": [
+    13547,
+    36586,
+    81271,
+    23896,
+    26904,
+    54767,
+    18596,
+    10919,
+    9164,
+    34949
+   ],
+   "Afyonkarahisar": [
+    30474,
+    64252,
+    85170,
+    38453,
+    58593,
+    63017,
+    24740,
+    26900,
+    25105,
+    19993
+   ],
+   "Aksaray": [
+    16734,
+    39811,
+    64989,
+    1485,
+    36534,
+    19979,
+    7194,
+    7418,
+    15926,
+    35968
+   ],
+   "Amasya": [
+    14754,
+    38283,
+    48270,
+    8162,
+    18724,
+    27257,
+    9621,
+    9992,
+    18050,
+    25825
+   ],
+   "Ankara": [
+    192900,
+    510480,
+    1023530,
+    147184,
+    58426,
+    74753,
+    63653,
+    119275,
+    452966,
+    1105021
+   ],
+   "Antalya": [
+    63422,
+    231300,
+    457043,
+    106342,
+    90459,
+    129323,
+    106119,
+    143327,
+    114407,
+    274471
+   ],
+   "Ardahan": [
+    5809,
+    4403,
+    12451,
+    6006,
+    17935,
+    4174,
+    1214,
+    625,
+    1039,
+    3682
+   ],
+   "Artvin": [
+    13722,
+    14492,
+    22596,
+    8037,
+    5777,
+    18120,
+    7914,
+    4239,
+    5500,
+    17297
+   ],
+   "Aydın": [
+    66884,
+    132190,
+    155356,
+    37029,
+    67550,
+    85599,
+    51716,
+    47833,
+    40640,
+    98122
+   ],
+   "Ağrı": [
+    10532,
+    21669,
+    58638,
+    19135,
+    68034,
+    11215,
+    4485,
+    3932,
+    4848,
+    17460
+   ],
+   "Balıkesir": [
+    86368,
+    168535,
+    178977,
+    22313,
+    62495,
+    107801,
+    70764,
+    82757,
+    72003,
+    60372
+   ],
+   "Bartın": [
+    13453,
+    26508,
+    22786,
+    4962,
+    3548,
+    21635,
+    14467,
+    8702,
+    10537,
+    8820
+   ],
+   "Batman": [
+    9278,
+    22716,
+    65971,
+    26423,
+    13401,
+    31121,
+    15391,
+    9400,
+    12208,
+    42867
+   ],
+   "Bayburt": [
+    5480,
+    6524,
+    11975,
+    368,
+    4803,
+    7523,
+    2470,
+    2125,
+    2750,
+    4677
+   ],
+   "Bilecik": [
+    12384,
+    18759,
+    34566,
+    7262,
+    6906,
+    16392,
+    10622,
+    8459,
+    11514,
+    19079
+   ],
+   "Bingöl": [
+    5731,
+    13152,
+    53396,
+    4180,
+    21092,
+    14346,
+    4502,
+    2628,
+    14578,
+    19312
+   ],
+   "Bitlis": [
+    6496,
+    17079,
+    45435,
+    10407,
+    20494,
+    24376,
+    8688,
+    3857,
+    4121,
+    17880
+   ],
+   "Bolu": [
+    15615,
+    33355,
+    48044,
+    7345,
+    8370,
+    27500,
+    14021,
+    13156,
+    13793,
+    27517
+   ],
+   "Burdur": [
+    22097,
+    28433,
+    36381,
+    9309,
+    14397,
+    36029,
+    14059,
+    12712,
+    10298,
+    8725
+   ],
+   "Bursa": [
+    113980,
+    317559,
+    436507,
+    98719,
+    45831,
+    131302,
+    206628,
+    185863,
+    130639,
+    266502
+   ],
+   "Denizli": [
+    49879,
+    121925,
+    159055,
+    22422,
+    46275,
+    84412,
+    50889,
+    49321,
+    47735,
+    74648
+   ],
+   "Diyarbakır": [
+    25818,
+    104960,
+    229532,
+    34558,
+    72455,
+    79066,
+    21333,
+    13431,
+    15234,
+    193348
+   ],
+   "Düzce": [
+    13552,
+    38834,
+    59496,
+    7818,
+    19199,
+    40361,
+    29656,
+    14602,
+    9970,
+    5912
+   ],
+   "Edirne": [
+    29892,
+    51154,
+    55647,
+    7454,
+    44531,
+    17256,
+    12104,
+    12907,
+    17731,
+    39617
+   ],
+   "Elazığ": [
+    17396,
+    41103,
+    91777,
+    23560,
+    30311,
+    29216,
+    14318,
+    18015,
+    28391,
+    53585
+   ],
+   "Erzincan": [
+    11255,
+    21505,
+    33061,
+    9577,
+    22544,
+    16084,
+    7647,
+    17727,
+    8971,
+    2426
+   ],
+   "Erzurum": [
+    31945,
+    58354,
+    103385,
+    4178,
+    60694,
+    28971,
+    12352,
+    7593,
+    13913,
+    74338
+   ],
+   "Eskişehir": [
+    34977,
+    68113,
+    175788,
+    47998,
+    37910,
+    32672,
+    28540,
+    79685,
+    83691,
+    64377
+   ],
+   "Gaziantep": [
+    34351,
+    135511,
+    269876,
+    83209,
+    46994,
+    123683,
+    84733,
+    41646,
+    36686,
+    189205
+   ],
+   "Giresun": [
+    32471,
+    43044,
+    68209,
+    20824,
+    11512,
+    47722,
+    24089,
+    12706,
+    17720,
+    50799
+   ],
+   "Gümüşhane": [
+    10596,
+    10857,
+    22615,
+    4978,
+    8508,
+    16122,
+    5780,
+    4745,
+    4277,
+    9614
+   ],
+   "Hakkari": [
+    1403,
+    10309,
+    31248,
+    9612,
+    16918,
+    12893,
+    5936,
+    5295,
+    4076,
+    7452
+   ],
+   "Hatay": [
+    60710,
+    146509,
+    224464,
+    17468,
+    67636,
+    140586,
+    66851,
+    38615,
+    40995,
+    94468
+   ],
+   "Isparta": [
+    30347,
+    48944,
+    61607,
+    10724,
+    9355,
+    44078,
+    24209,
+    25311,
+    15053,
+    33616
+   ],
+   "Iğdır": [
+    3322,
+    9573,
+    27760,
+    8730,
+    28258,
+    4054,
+    1994,
+    2433,
+    2902,
+    9745
+   ],
+   "Kahramanmaraş": [
+    36479,
+    83717,
+    181016,
+    10247,
+    41912,
+    113686,
+    29952,
+    15338,
+    22361,
+    88208
+   ],
+   "Karabük": [
+    17551,
+    22150,
+    31341,
+    13994,
+    4890,
+    21095,
+    10420,
+    9815,
+    17326,
+    21490
+   ],
+   "Karaman": [
+    16961,
+    28289,
+    36106,
+    0,
+    10462,
+    19655,
+    11164,
+    10753,
+    11416,
+    17905
+   ],
+   "Kars": [
+    14770,
+    12405,
+    37047,
+    8024,
+    40363,
+    6885,
+    2574,
+    2019,
+    4814,
+    15591
+   ],
+   "Kastamonu": [
+    34097,
+    35545,
+    57321,
+    3388,
+    8511,
+    44662,
+    22991,
+    8886,
+    9449,
+    35852
+   ],
+   "Kayseri": [
+    50806,
+    100589,
+    237440,
+    35174,
+    41834,
+    55037,
+    24815,
+    24137,
+    30242,
+    247943
+   ],
+   "Kilis": [
+    4464,
+    8680,
+    20917,
+    5959,
+    7919,
+    12500,
+    4951,
+    1912,
+    2223,
+    10514
+   ],
+   "Kocaeli": [
+    59533,
+    204950,
+    292196,
+    45922,
+    33966,
+    81869,
+    148844,
+    135465,
+    94945,
+    107512
+   ],
+   "Konya": [
+    115050,
+    202520,
+    347203,
+    0,
+    143164,
+    115167,
+    76204,
+    66930,
+    75110,
+    188198
+   ],
+   "Kütahya": [
+    41956,
+    62677,
+    79367,
+    8678,
+    16451,
+    58378,
+    37125,
+    28915,
+    26754,
+    25055
+   ],
+   "Kırklareli": [
+    16375,
+    37953,
+    51345,
+    22786,
+    28413,
+    18884,
+    8699,
+    13102,
+    30823,
+    28539
+   ],
+   "Kırıkkale": [
+    13620,
+    28745,
+    37443,
+    11745,
+    16749,
+    17005,
+    5189,
+    6072,
+    13133,
+    33405
+   ],
+   "Kırşehir": [
+    14885,
+    24065,
+    36899,
+    833,
+    16970,
+    12641,
+    3586,
+    2481,
+    13945,
+    27059
+   ],
+   "Malatya": [
+    32239,
+    64869,
+    111603,
+    21787,
+    38544,
+    47528,
+    15282,
+    19560,
+    28147,
+    81438
+   ],
+   "Manisa": [
+    81849,
+    147796,
+    197130,
+    48272,
+    101096,
+    99984,
+    56182,
+    63830,
+    81188,
+    72766
+   ],
+   "Mardin": [
+    18986,
+    24045,
+    109981,
+    27343,
+    43865,
+    51799,
+    15740,
+    8592,
+    7273,
+    53086
+   ],
+   "Mersin": [
+    65162,
+    194159,
+    248119,
+    68195,
+    67873,
+    153852,
+    61369,
+    47985,
+    46753,
+    197804
+   ],
+   "Muğla": [
+    56082,
+    106834,
+    146849,
+    52522,
+    66811,
+    150896,
+    81237,
+    32485,
+    19051,
+    11807
+   ],
+   "Muş": [
+    6955,
+    20657,
+    52848,
+    5997,
+    36642,
+    16998,
+    7352,
+    4443,
+    3752,
+    17270
+   ],
+   "Nevşehir": [
+    20584,
+    32894,
+    39683,
+    2780,
+    15240,
+    28425,
+    13650,
+    7704,
+    10686,
+    20236
+   ],
+   "Niğde": [
+    18607,
+    32529,
+    60069,
+    1117,
+    20783,
+    32501,
+    5742,
+    4787,
+    8717,
+    39793
+   ],
+   "Ordu": [
+    37435,
+    75914,
+    105495,
+    46500,
+    33296,
+    67908,
+    42896,
+    33238,
+    38143,
+    49863
+   ],
+   "Osmaniye": [
+    16465,
+    40070,
+    72686,
+    26979,
+    39636,
+    54962,
+    12741,
+    5914,
+    7744,
+    35202
+   ],
+   "Rize": [
+    25834,
+    31779,
+    40777,
+    13038,
+    1902,
+    19106,
+    26450,
+    10532,
+    5254,
+    48184
+   ],
+   "Sakarya": [
+    34484,
+    109427,
+    146135,
+    22721,
+    37096,
+    108682,
+    92339,
+    37589,
+    28971,
+    8090
+   ],
+   "Samsun": [
+    53066,
+    135781,
+    191669,
+    43552,
+    31775,
+    99939,
+    49885,
+    44141,
+    49785,
+    148543
+   ],
+   "Siirt": [
+    5007,
+    13789,
+    42522,
+    6260,
+    8782,
+    22156,
+    7122,
+    3321,
+    2276,
+    23922
+   ],
+   "Sinop": [
+    16612,
+    20673,
+    28118,
+    12695,
+    5296,
+    24495,
+    9832,
+    6836,
+    11465,
+    20176
+   ],
+   "Sivas": [
+    26719,
+    52465,
+    90089,
+    24213,
+    38532,
+    39818,
+    13188,
+    16612,
+    24362,
+    60973
+   ],
+   "Tekirdağ": [
+    22356,
+    100940,
+    193984,
+    31778,
+    28381,
+    42332,
+    37216,
+    37260,
+    53012,
+    150856
+   ],
+   "Tokat": [
+    35061,
+    62069,
+    83674,
+    10908,
+    32889,
+    62405,
+    25094,
+    12897,
+    19170,
+    39257
+   ],
+   "Trabzon": [
+    52323,
+    70150,
+    112883,
+    27984,
+    7289,
+    59281,
+    43362,
+    24365,
+    25205,
+    103838
+   ],
+   "Tunceli": [
+    5086,
+    6969,
+    14746,
+    2805,
+    6988,
+    8653,
+    2108,
+    1309,
+    2387,
+    8161
+   ],
+   "Uşak": [
+    25169,
+    37276,
+    52629,
+    9782,
+    15769,
+    32313,
+    19729,
+    14878,
+    13750,
+    28418
+   ],
+   "Van": [
+    10375,
+    40555,
+    164483,
+    26092,
+    95327,
+    42846,
+    31427,
+    11932,
+    13450,
+    46522
+   ],
+   "Yalova": [
+    8316,
+    34236,
+    41258,
+    11275,
+    6540,
+    14204,
+    20133,
+    17622,
+    25791,
+    10795
+   ],
+   "Yozgat": [
+    23322,
+    46269,
+    57016,
+    7480,
+    38879,
+    37116,
+    10907,
+    7258,
+    10944,
+    28982
+   ],
+   "Zonguldak": [
+    44205,
+    72185,
+    56274,
+    27178,
+    7582,
+    51816,
+    50429,
+    25109,
+    21043,
+    43864
+   ],
+   "Çanakkale": [
+    40080,
+    65443,
+    95363,
+    3907,
+    38688,
+    48746,
+    26750,
+    27292,
+    25817,
+    37500
+   ],
+   "Çankırı": [
+    13304,
+    20000,
+    33337,
+    1983,
+    10643,
+    20977,
+    5396,
+    4370,
+    7437,
+    19801
+   ],
+   "Çorum": [
+    24998,
+    49420,
+    74309,
+    30640,
+    30961,
+    39397,
+    16748,
+    18720,
+    18220,
+    55321
+   ],
+   "İstanbul": [
+    493276,
+    1750833,
+    2173468,
+    337508,
+    99973,
+    175778,
+    295478,
+    484190,
+    1090053,
+    2609614
+   ],
+   "İzmir": [
+    214138,
+    555205,
+    609038,
+    124705,
+    131820,
+    207169,
+    215229,
+    255190,
+    246925,
+    446753
+   ],
+   "Şanlıurfa": [
+    22769,
+    76306,
+    251163,
+    61183,
+    138054,
+    74868,
+    36191,
+    27070,
+    24569,
+    110668
+   ],
+   "Şırnak": [
+    2476,
+    13493,
+    62779,
+    16664,
+    21999,
+    30266,
+    11948,
+    5655,
+    5317,
+    20228
+   ]
+  }
+ }
+}
