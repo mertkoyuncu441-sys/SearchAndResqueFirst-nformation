@@ -92,3 +92,18 @@ article.read .lead { font-size: 1.05rem; white-space: pre-wrap; background: #fff
 .readonly [data-add], .readonly [data-del], .readonly [data-gadd], .readonly [data-gdel] { display: none; }
 .readonly input, .readonly textarea { background: #f8f9fb; }
 .news { padding-left: 18px; margin: 0 0 8px; } .news li { margin: 6px 0; line-height: 1.35; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 14px; }
+.grid2 label { display: flex; flex-direction: column; gap: 3px; font-size: .88rem; }
+details summary { cursor: pointer; margin: 10px 0 4px; }
+.offline-bar { display: none; background: #fef3c7; color: #92400e; text-align: center; padding: 6px; font-size: .88rem; }
+body.offline .offline-bar { display: block; }
+@media (max-width: 720px) {
+  header.top { flex-wrap: wrap; gap: 6px; padding: 8px 12px; }
+  header.top nav { display: flex; flex-wrap: wrap; gap: 4px 12px; width: 100%; font-size: .9rem; }
+  main { padding: 10px; }
+  .card { padding: 12px; }
+  .hero { flex-wrap: wrap; }
+  .hero h1 { font-size: 1.4rem; }
+  table { font-size: .82rem; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}

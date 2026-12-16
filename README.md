@@ -30,6 +30,24 @@ Yeni bir M5+ deprem kaydı açıldığında sunucu arka planda bölge bilgilerin
 | Rota | OSRM (tarayıcıda) | Ekip üssünden en fazla 3 alternatif güzergâh, geçtiği yol numaraları, güzergâh haritası | Demo sunucu, saniyede 1 istek |
 | Haritalar (PDF) | OpenStreetMap, Macrostrat (jeoloji, CC BY 4.0), OpenTopoMap (topoğrafya) karoları, tarayıcıda çizilir | Fay, jeoloji, topoğrafya, güzergâh ve numaralı hastane haritaları | Karo sunucularının adil kullanım kuralları |
 
+### AFAD resmî deprem kaydı
+Her deprem için AFAD Deprem Dairesi'nin kaydı (`deprem.afad.gov.tr`) aranır: aynı zamanda (±3 dk) ve yakın konumda (≤60 km) olan olay bulunur, AFAD büyüklüğü, derinliği, yeri ve olay sayfası bağlantısı "Depremle ilgili ne biliyoruz?" bölümüne eklenir. Kandilli ile AFAD büyüklüğü arasında 0,3 ve üstü fark varsa not düşülür. AFAD kaydı geç yayımlanırsa 15 dakikada bir yeniden denenir.
+
+### Kaynak güvenliği (doğrulama)
+OpenStreetMap ve Vikiveri herkesçe düzenlenebildiği için buralardan gelen bilgiler sayfada ve PDF'te **"doğrulanmadı"** etiketiyle gösterilir. Yönetici bilgiyi kontrol edip "Onayla" dediğinde etiket "yönetici onaylı" olur; değer sonradan değişirse onay kendiliğinden düşer. Vikipedi metinleri varsayılan olarak kullanılmaz (`WIKIPEDIA_METIN=1` ile açılabilir).
+
+### Yol durumu uyarıları
+Haber taramasına ayrıca ilin adıyla birlikte yol/köprü/tünel ve kapandı/heyelan/hasar geçen haberler aranır; deprem sayfasında ve PDF'in güzergâh sayfasında "Yol durumu uyarıları" olarak gösterilir. Güzergâh hesabı (OSRM) hasarı bilmez; yola çıkmadan Karayolları yol durumu ve AFAD duyuruları kontrol edilmelidir.
+
+### Ekip koordinasyonu
+Deprem sayfasında her ekip kendini bildirir: kurum, çıkış yeri, durum (alarm / yolda / bölgede / görevde / döndü), personel ve K9 sayısı, tahmini varış, görev bölgesi, iletişim. Herkes listeyi görür; bir bildirimi yalnızca bildiren tarayıcı (kendi anahtarıyla) ya da yönetici değiştirebilir. Liste brifing PDF'ine de eklenir. Veriler `data/teams/` altında tutulur.
+
+### Anlık bildirim
+"Bildirimler" sayfasından her cihaz, seçtiği büyüklüğün üstündeki yeni depremler için tarayıcı/telefon bildirimi açabilir (Web Push, ücretsiz). VAPID anahtarları ilk açılışta `data/vapid.json` dosyasına üretilir; sunucu taşınırken bu dosya da taşınmalıdır, yoksa abonelikler geçersiz olur. İsteğe bağlı olarak `NTFY_TOPIC` tanımlanırsa ücretsiz ntfy uygulamasına da gönderilir. Yalnızca son 2 saat içindeki depremler için bildirim gider (sunucu ilk açıldığında eski depremler için gitmez). iPhone'da bildirim için site önce "Ana Ekrana Ekle" ile eklenmelidir.
+
+### Çevrimdışı ve mobil kullanım
+Site telefona uygulama gibi kurulabilir (ana ekrana ekle). Açılan sayfalar ve veriler cihazda saklanır; deprem sayfasındaki **Çevrimdışı için kaydet** düğmesi o depremin sayfasını, brifing sayfasını, haberlerini, ekip listesini ve çevre haritasını indirir. İnternet yokken üstte uyarı şeridi görünür. Brifing PDF'i indirildikten sonra zaten cihazdadır.
+
 ### Son durum ve haberler
 Deprem sayfasında ve brifing PDF'inde **Son durum ve haberler** bölümü bulunur. Sunucu, deprem kaydı açıldığında ve sonraki 3 gün boyunca 15 dakikada bir şu ücretsiz, anahtarsız RSS akışlarını tarar:
 - Google Haberler araması (`"<il>" deprem` ve `"<il>" AFAD`): bütün haber sitelerini ve AFAD açıklamalarını kapsar
@@ -69,6 +87,10 @@ npm test
 | `POLL_DISABLED` | – | Takibi kapatır |
 | `ADMIN_PASSWORD` | (dev: admin) | Yönetici şifresi. Tanımlı değilse yönetici girişi kapalıdır |
 | `NEWS_REFRESH_MIN` / `NEWS_ACTIVE_DAYS` | Haber tarama sıklığı (dk, varsayılan 15) ve kaç gün süreceği (varsayılan 3) |
+| `PUBLIC_URL` | Sitenin adresi (ör. https://turguz.app); ntfy bildirimindeki bağlantı için |
+| `NTFY_TOPIC` / `NTFY_SERVER` | İsteğe bağlı ntfy bildirimi konusu (tahmin edilmesi zor bir ad seçin) ve sunucusu |
+| `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` / `PUSH_SUBJECT` | İsteğe bağlı: tarayıcı bildirimi anahtarları (verilmezse `data/vapid.json` üretilir) |
+| `WIKIPEDIA_METIN` | `1` ise Vikipedi bölüm metinleri de kullanılır (varsayılan kapalı) |
 | `RELIEFWEB_APPNAME` | İsteğe bağlı ReliefWeb uygulama adı |
 | `ANTHROPIC_API_KEY` | – | İsteğe bağlı, ücretli: tanımlıysa ek olarak Claude ile web araştırması yapılır |
 | `RESEARCH_MODEL` | claude-opus-5-5 | Araştırma modeli |

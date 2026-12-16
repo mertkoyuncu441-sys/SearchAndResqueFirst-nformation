@@ -9,6 +9,9 @@ services:
       POLL_SEC: "60"
       ADMIN_PASSWORD: "BURAYI-DEGISTIRIN"     # ortak bilgileri düzenleme şifresi
       SESSION_SECRET: "uzun-rastgele-bir-metin" # yönetici oturumları yeniden başlatmada düşmesin
+      PUBLIC_URL: "https://turguz.app"
+      # NTFY_TOPIC: "tahmin-edilmesi-zor-bir-konu-adi"   # isteğe bağlı: ntfy uygulamasına da bildirim
+      # RELIEFWEB_APPNAME: ""   # isteğe bağlı: ReliefWeb onaylı uygulama adı
       # ANTHROPIC_API_KEY: ""   # İSTEĞE BAĞLI ve ÜCRETLİ: tanımlanırsa ek olarak Claude ile web araştırması yapılır
     volumes:
       - stk-data:/data           # formlar, il bilgileri, görseller burada kalıcı

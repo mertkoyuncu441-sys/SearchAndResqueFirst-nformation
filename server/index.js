@@ -8,6 +8,8 @@ import { startPoller, pollOnce, ingest, openQuake, MIN_MAG } from './poller.js';
 import { parseList } from './kandilli.js';
 import { enrichForm } from './enrich/index.js';
 import { refreshNews } from './news.js';
+import { teamsRouter } from './teams.js';
+import { notifyRouter } from './notify.js';
 import { isAdmin, login, logout, requireAdmin, canEdit, newKey, sha } from './auth.js';
 
 const app = express();
@@ -18,7 +20,18 @@ const UPLOADS = path.join(process.env.DATA_DIR || path.resolve('data'), 'uploads
 app.use('/uploads', express.static(UPLOADS, { maxAge: '7d' }));
 
 const wrap = (fn) => (req, res) => fn(req, res).catch((e) => res.status(500).json({ error: e.message }));
-const publicForm = ({ editKeyHash, ...f }) => f;
+// Herkesçe düzenlenebilen kaynaklardan (OpenStreetMap, Vikiveri) gelen alanlar yönetici onaylayana kadar "doğrulanmadı" sayılır.
+// Onay, alanın o anki değerine bağlıdır: değer değişirse onay düşer.
+const CROWD = ['osm', 'vikipedi'];
+export function verification(f) {
+  const out = {};
+  for (const [k, src] of Object.entries(f.auto || {})) {
+    if (!String(src).split('+').some((x) => CROWD.includes(x))) continue;
+    out[k] = f.onay?.[k] === sha(String(f.values?.[k] ?? '')) ? 'onayli' : 'dogrulanmadi';
+  }
+  return out;
+}
+const publicForm = ({ editKeyHash, ...f }) => ({ ...f, dogrulama: verification(f) });
 
 app.get('/api/status', wrap(async (req, res) => {
   const s = await store.getState();
@@ -94,6 +107,17 @@ app.get('/api/forms/:id', wrap(async (req, res) => {
   if (!f) return res.status(404).json({ error: 'form yok' });
   res.json({ ...publicForm(f), canEdit: canEdit(req, f) });
 }));
+app.use('/api/forms', teamsRouter);
+// Yönetici onayı: { key, onay: true|false }
+app.post('/api/forms/:id/onay', requireAdmin, wrap(async (req, res) => {
+  const f = await store.getForm(req.params.id);
+  if (!f || f.parentId) return res.status(404).json({ error: 'deprem kaydı yok' });
+  const keys = req.body?.key === '*' ? Object.keys(verification(f)) : [String(req.body?.key || '')];
+  f.onay ||= {};
+  for (const k of keys) { if (req.body?.onay === false) delete f.onay[k]; else f.onay[k] = sha(String(f.values?.[k] ?? '')); }
+  res.json(publicForm(await store.saveForm(f)));
+}));
+app.use('/api/notify', notifyRouter);
 // Son durum ve haberler (herkese açık). Kişisel belgeler ana deprem kaydının haberlerini gösterir.
 app.get('/api/forms/:id/news', wrap(async (req, res) => {
   const f = await store.getForm(req.params.id);

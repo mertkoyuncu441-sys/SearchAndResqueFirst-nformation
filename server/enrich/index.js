@@ -7,6 +7,7 @@ import { osm } from './osm.js';
 import { wiki } from './wiki.js';
 import { faults } from './faults.js';
 import { yapiStoku, loadYapiStoku } from './yapistoku.js';
+import { afad } from './afad.js';
 import { research, researchEnabled } from './research.js';
 import { STANDART } from '../prefill.js';
 
@@ -34,6 +35,7 @@ function merge(form, results) {
     }
   }
   for (const [, r] of results) if (r.geo) form.geo = { ...(form.geo || {}), ...r.geo };
+  for (const [, r] of results) if (r.afad) form.afad = r.afad;
   const sources = new Map((form.enrich?.sources || []).map((s) => [s.url, s]));
   for (const [, r] of results) for (const s of r.sources || []) sources.set(s.url, s);
   return [...sources.values()];
@@ -66,7 +68,7 @@ export async function enrichForm(formId) {
     let form = await store.getForm(formId);
     form.enrich = { ...(form.enrich || {}), status: 'calisiyor', startedAt: new Date().toISOString() };
     await store.saveForm(form);
-    await apply(formId, [['hava', weather], ['gecmisDepremler', history], ['osm', osm], ['vikipedi', wiki], ['faylar', faults], ...(loadYapiStoku() ? [['yapiStoku', yapiStoku]] : [])], 'hizliBitti');
+    await apply(formId, [['hava', weather], ['gecmisDepremler', history], ['osm', osm], ['vikipedi', wiki], ['faylar', faults], ['afad', afad], ...(loadYapiStoku() ? [['yapiStoku', yapiStoku]] : [])], 'hizliBitti');
     if (researchEnabled()) await apply(formId, [['arastirma', research]], 'arastirmaBitti');
     else {
       form = await store.getForm(formId);
@@ -83,6 +85,13 @@ export async function enrichForm(formId) {
 }
 
 // Son 7 gündeki depremlerin hava tahminini yeniler.
+// AFAD kaydı geç yayımlanabilir: bulunana kadar haber taramasıyla birlikte yeniden denenir
+export async function refreshAfad(formId) {
+  const f = await store.getForm(formId);
+  if (!f?.quake || f.parentId || f.afad || running.has(formId)) return;
+  await apply(formId, [['afad', afad]], 'afadGuncellendi');
+}
+
 export async function refreshWeather() {
   const week = Date.now() - 7 * 864e5;
   for (const f of await store.listForms()) {

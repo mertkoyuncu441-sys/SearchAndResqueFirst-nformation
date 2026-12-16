@@ -1,0 +1,67 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bildirimler · Ön-Görev Formu</title><link rel="stylesheet" href="/css/app.css"><link rel="icon" href="/icons/icon-192.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b2265"><link rel="apple-touch-icon" href="/icons/icon-192.png"></head>
+<body><main>
+  <div class="card"><h1>Deprem bildirimleri</h1>
+    <p class="muted">Seçtiğiniz büyüklüğün üstünde bir deprem olduğunda bu cihaza anında bildirim gelir. Bildirime dokununca deprem sayfası açılır. Ücretsizdir, hesap gerekmez. Bildirim her cihaz ve tarayıcı için ayrı açılır.</p>
+    <div class="row" style="align-items:end;gap:12px">
+      <label style="display:flex;flex-direction:column;gap:3px">En küçük büyüklük
+        <select id="minMag" style="width:160px"></select></label>
+      <button class="primary" id="on">Bu cihazda bildirimleri aç</button>
+      <button id="off" hidden>Bildirimleri kapat</button>
+      <button id="test" hidden>Deneme bildirimi göster</button>
+    </div>
+    <p id="state" class="muted" style="margin-bottom:0"></p>
+  </div>
+  <div class="card"><h2>Telefona kurulum</h2>
+    <ul>
+      <li><b>Android (Chrome):</b> Menüden "Ana ekrana ekle" ya da "Uygulamayı yükle"yi seçin, sonra bu sayfada bildirimleri açın.</li>
+      <li><b>iPhone (iOS 16.4 ve sonrası):</b> Safari'de Paylaş &gt; "Ana Ekrana Ekle" ile siteyi ekleyin, ana ekrandaki simgeden açıp bu sayfada bildirimleri açın. Apple, bildirimlere yalnızca ana ekrana eklenen sitelerde izin verir.</li>
+      <li>Ana ekrana eklenen site, daha önce açılan deprem sayfaları ve "Çevrimdışı için kaydet" ile indirilen bilgilerle internet olmadan da açılır.</li>
+    </ul>
+  </div>
+  <div class="card" id="ntfyCard" hidden><h2>ntfy uygulamasıyla bildirim</h2>
+    <p>Tarayıcı bildirimi kullanamıyorsanız ücretsiz <b>ntfy</b> uygulamasını (Android / iPhone) kurup şu konuya abone olun:</p>
+    <p style="font-size:1.1rem"><code id="ntfyTopic"></code></p>
+    <p class="muted">Sunucu: <span id="ntfyServer"></span>. Bu konuya gelen bildirimler bütün M5 ve üstü depremleri kapsar.</p>
+  </div>
+</main>
+<script type="module">
+import { $, api, header, toast } from '/js/common.js';
+header('/bildirim.html');
+const sel = $('#minMag');
+sel.innerHTML = [3, 4, 4.5, 5, 5.5, 6, 7].map((m) => `<option value="${m}" ${m === 5 ? 'selected' : ''}>M ${String(m).replace('.', ',')} ve üstü</option>`).join('');
+const cfg = await api('/api/notify/config');
+if (cfg.ntfy) { $('#ntfyCard').hidden = false; $('#ntfyTopic').textContent = cfg.ntfy.topic; $('#ntfyServer').textContent = cfg.ntfy.server; }
+const b64 = (s) => { const p = '='.repeat((4 - (s.length % 4)) % 4); const r = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, (c) => c.charCodeAt(0)); };
+const supported = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+async function refresh() {
+  if (!supported) { $('#state').textContent = 'Bu tarayıcı anlık bildirimleri desteklemiyor. iPhone kullanıyorsanız siteyi önce ana ekrana ekleyin.'; $('#on').disabled = true; return; }
+  const reg = await navigator.serviceWorker.ready;
+  const sub = await reg.pushManager.getSubscription();
+  const saved = localStorage.getItem('stk.bildirimMin');
+  if (saved) sel.value = saved;
+  $('#on').textContent = sub ? 'Ayarı kaydet' : 'Bu cihazda bildirimleri aç';
+  $('#off').hidden = !sub; $('#test').hidden = !sub;
+  $('#state').textContent = sub ? `Bildirimler açık: M ${String(saved || 5).replace('.', ',')} ve üstü depremlerde bu cihaza bildirim gelecek.` : Notification.permission === 'denied' ? 'Bildirim izni bu tarayıcıda engellenmiş. Tarayıcı ayarlarından bu site için bildirimlere izin verin.' : 'Bildirimler kapalı.';
+}
+$('#on').onclick = async () => {
+  try {
+    if ((await Notification.requestPermission()) !== 'granted') throw new Error('Bildirim izni verilmedi');
+    const reg = await navigator.serviceWorker.ready;
+    const sub = (await reg.pushManager.getSubscription()) || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(cfg.publicKey) }));
+    await api('/api/notify/subscribe', { method: 'POST', body: { subscription: sub.toJSON(), minMag: Number(sel.value) } });
+    localStorage.setItem('stk.bildirimMin', sel.value);
+    toast('Bildirimler açıldı');
+  } catch (e) { toast(e.message); }
+  refresh();
+};
+$('#off').onclick = async () => {
+  const reg = await navigator.serviceWorker.ready;
+  const sub = await reg.pushManager.getSubscription();
+  if (sub) { await api('/api/notify/unsubscribe', { method: 'POST', body: { endpoint: sub.endpoint } }).catch(() => {}); await sub.unsubscribe(); }
+  localStorage.removeItem('stk.bildirimMin');
+  refresh();
+};
+$('#test').onclick = async () => (await navigator.serviceWorker.ready).showNotification('Deneme bildirimi', { body: 'Bildirimler bu cihazda çalışıyor.', icon: '/icons/icon-192.png' });
+refresh();
+</script></body></html>

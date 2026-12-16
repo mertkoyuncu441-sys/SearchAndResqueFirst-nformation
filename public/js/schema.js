@@ -16,6 +16,7 @@ export const SCHEMA = [
       { key: 'koordinat', label: 'Episantr koordinatı' },
       { key: 'ussUzaklik', label: 'Ekip üssüne uzaklık' },
       { key: 'ilkRaporlar', label: 'İlk raporlar / ne biliyoruz?', type: 'textarea', insarag: 6 },
+      { key: 'afadDeprem', label: 'AFAD resmî deprem bilgisi', type: 'textarea' },
       { key: 'afadSeviye', label: 'AFAD seviyesi / açıklaması' },
       { key: 'ekipDurumu', label: 'Ekip durumu (ör. bölgeye hareket edecek)' },
       { key: 'sonDurum', label: 'Son durum (açıklamalar, kayıplar, hasar)', type: 'textarea' },

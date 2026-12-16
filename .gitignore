@@ -10,3 +10,6 @@ data/uploads/*
 .env.*
 *-ekip-profili*.json
 ekip-profili*.json
+data/teams/
+data/push.json
+data/vapid.json

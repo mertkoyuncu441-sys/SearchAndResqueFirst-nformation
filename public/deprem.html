@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Deprem · Ön-Görev Formu</title><link rel="stylesheet" href="/css/app.css"><link rel="icon" href="data:,">
+<title>Deprem · Ön-Görev Formu</title><link rel="stylesheet" href="/css/app.css"><link rel="icon" href="/icons/icon-192.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b2265"><link rel="apple-touch-icon" href="/icons/icon-192.png">
 <link rel="stylesheet" href="/vendor/leaflet.css"><script src="/vendor/leaflet.js"></script></head>
 <body><main id="main"></main>
 <script type="module">
@@ -29,9 +29,15 @@ const stat = (label, val) => (val ? `<div class="stat"><b>${esc(val)}</b><span>$
 const tableHtml = (f, rows) => `<div style="overflow-x:auto;margin-bottom:12px"><table><thead><tr>${f.columns.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead>
   <tbody>${rows.filter((r) => r.some((c) => c)).map((r) => `<tr>${f.columns.map((_, i) => `<td>${esc(r[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
-const SKIP = new Set(['ilkRaporlar', 'afetTuru', 'sonDurum', 'kaynaklar', 'havaTahmini']);
-const SRC = { hava: 'Open-Meteo', gecmisDepremler: 'USGS', osm: 'OpenStreetMap', vikipedi: 'Vikipedi/Vikiveri', arastirma: 'web araştırması', faylar: 'GEM aktif faylar', standart: 'standart uyarı', yapiStoku: 'TÜİK yapı stoku' };
-const autoNote = (k) => (ev.auto?.[k] ? ` <span class="badge auto" title="Otomatik dolduruldu">${ev.auto[k].split('+').map((x) => SRC[x] || x).join(' + ')}</span>` : '');
+const SKIP = new Set(['ilkRaporlar', 'afadDeprem', 'afetTuru', 'sonDurum', 'kaynaklar', 'havaTahmini']);
+const SRC = { hava: 'Open-Meteo', gecmisDepremler: 'USGS', osm: 'OpenStreetMap', vikipedi: 'Vikipedi/Vikiveri', arastirma: 'web araştırması', faylar: 'GEM aktif faylar', afad: 'AFAD', tuik: 'TÜİK', saglik: 'Sağlık Bakanlığı', standart: 'standart uyarı', yapiStoku: 'TÜİK yapı stoku' };
+const verifyNote = (k) => {
+  const d = ev.dogrulama?.[k];
+  if (!d) return '';
+  if (d === 'onayli') return ` <span class="badge" style="background:#dcfce7;color:#166534" title="Yönetici bu bilgiyi kontrol edip onayladı">yönetici onaylı</span>${st.admin ? ` <button class="small" data-onay="${k}" data-v="0">onayı kaldır</button>` : ''}`;
+  return ` <span class="badge" style="background:#fee2e2;color:#991b1b" title="Herkesçe düzenlenebilen bir kaynaktan geldi; yönetici henüz kontrol etmedi">doğrulanmadı</span>${st.admin ? ` <button class="small" data-onay="${k}" data-v="1">Onayla</button>` : ''}`;
+};
+const autoNote = (k) => (ev.auto?.[k] ? ` <span class="badge auto" title="Otomatik dolduruldu">${ev.auto[k].split('+').map((x) => SRC[x] || x).join(' + ')}</span>${verifyNote(k)}` : '');
 const sectionHtml = (s) => {
   const simple = s.fields.filter((f) => f.type !== 'table' && !SKIP.has(f.key) && has(v[f.key]));
   const tables = s.fields.filter((f) => f.type === 'table' && has(v[f.key]));
@@ -51,6 +57,7 @@ $('#main').innerHTML = `
       <div class="sub">${esc(v.etkilenenBolge)} · ${trD(v.tarih)} ${esc(v.yerelSaat)} (TSİ)</div>
       ${ekip.ekipAdi ? `<div class="sub" style="margin-top:6px">${esc(ekip.ekipAdi)} için</div>` : ''}</div>
     <a class="btn primary" href="/rapor.html?id=${id}">Brifing PDF'i</a>
+    <button id="offlineSave" title="Bu sayfayı, verilerini ve çevre haritasını cihaza indirir">Çevrimdışı için kaydet</button>
     ${st.admin ? `<a class="btn" href="/form.html?id=${id}">Ana kaydı düzenle</a>` : ''}
   </div>
   <div id="enrich"></div>
@@ -61,11 +68,14 @@ $('#main').innerHTML = `
   <div class="card" style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px" id="top">
     <div>${q ? '<div id="map"></div>' : '<div class="muted">Koordinat yok.</div>'}</div>
     <div><h2>Depremle ilgili ne biliyoruz?</h2><div class="lead" style="white-space:pre-wrap">${esc(v.ilkRaporlar || 'Henüz bilgi girilmedi.')}</div>
+      ${v.afadDeprem ? `<div style="white-space:pre-wrap;margin-top:8px;padding:8px 10px;background:#eff6ff;border-radius:8px">${linkify(v.afadDeprem)}</div>` : `<div class="muted" style="margin-top:8px">AFAD resmî kaydı bekleniyor (15 dakikada bir kontrol edilir).</div>`}
       ${v.sonDurum ? `<h3 style="margin:14px 0 6px;font-size:1rem">Son durum${autoNote('sonDurum')}</h3><div style="white-space:pre-wrap">${linkify(v.sonDurum)}</div>` : ''}
-      <p class="muted" style="margin-top:10px">Kaynak: Kandilli Rasathanesi${q ? ` (${esc(q.quality)})` : ''}. Son güncelleme: ${trDateTime(ev.updatedAt)}</p></div>
+      <p class="muted" style="margin-top:10px">Kaynak: Kandilli Rasathanesi${v.afadDeprem ? ' ve AFAD' : ''}${q ? ` (${esc(q.quality)})` : ''}. Son güncelleme: ${trDateTime(ev.updatedAt)}</p></div>
   </div>
 
   ${q ? '<div class="card" id="news"><h2>Son durum ve haberler</h2><div class="muted">Haberler taranıyor…</div></div>' : ''}
+
+  ${q ? '<div class="card" id="teams"><h2>Ekip koordinasyonu</h2><div class="muted">Yükleniyor…</div></div>' : ''}
 
   <div class="card" id="weather"><h2>Hava durumu (episantr)</h2><div class="muted">Yükleniyor…</div></div>
 
@@ -90,7 +100,8 @@ if (en || st.admin) {
   $('#enrich').innerHTML = `<div class="card" style="border-left:4px solid ${en?.status === 'calisiyor' ? 'var(--warn)' : 'var(--ok)'}"><div class="row">
     <div class="grow">${en?.status === 'calisiyor' ? '<b>Bölge bilgileri otomatik araştırılıyor…</b> Sayfa kendini yenileyecek.' : en ? `<b>Bölge bilgileri otomatik toplandı</b> (${trDateTime(en.finishedAt || en.hizliBitti)}). Hava tahmini 3 saatte bir yenilenir.` : 'Bu kayıt için otomatik araştırma yapılmadı.'}
       ${steps ? `<div class="muted" style="font-size:.82rem;margin-top:4px">${steps}</div>` : ''}</div>
-    ${st.admin && q ? '<button id="reEnrich">Yeniden araştır</button>' : ''}</div></div>`;
+    ${st.admin && q ? '<button id="reEnrich">Yeniden araştır</button>' : ''}</div>
+    ${Object.values(ev.dogrulama || {}).includes('dogrulanmadi') ? `<div style="margin-top:8px;font-size:.88rem"><span class="badge" style="background:#fee2e2;color:#991b1b">doğrulanmadı</span> etiketli bilgiler herkesçe düzenlenebilen kaynaklardan (OpenStreetMap, Vikiveri) geldi; yönetici kontrol edip onaylayana kadar dikkatli kullanın.${st.admin ? ' <button class="small" data-onay="*" data-v="1">Tümünü kontrol ettim, onayla</button>' : ''}</div>` : ''}</div>`;
   if (en?.status === 'calisiyor') setTimeout(() => location.reload(), 15000);
   $('#reEnrich')?.addEventListener('click', async () => { await api(`/api/forms/${id}/enrich`, { method: 'POST' }); setTimeout(() => location.reload(), 800); });
 }
@@ -119,6 +130,7 @@ if (en || st.admin) {
   }
 })();
 
+const KGM_URL = 'https://www.kgm.gov.tr';
 // Son durum ve haberler: sunucu akışları 15 dakikada bir tarar; sayfa 5 dakikada bir yeniden sorar
 const relTime = (iso) => {
   if (!iso) return '';
@@ -130,8 +142,14 @@ async function loadNews() {
   if (!box) return;
   try {
     const n = await api(`/api/forms/${id}/news`);
-    const items = n.items || [];
+    const all = n.items || [];
+    const yol = all.filter((x) => x.tur === 'yol');
+    const items = all.filter((x) => x.tur !== 'yol');
     box.innerHTML = `<h2>Son durum ve haberler</h2>
+      <div style="border-left:4px solid var(--warn);padding:2px 0 2px 12px;margin-bottom:12px"><b>Yol durumu uyarıları</b>
+        ${yol.length ? `<ul class="news">${yol.slice(0, 8).map((x) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a><span class="muted"> · ${esc(x.source)}${x.date ? ` · ${relTime(x.date)}` : ''}</span></li>`).join('')}</ul>`
+          : '<div class="muted">Bölgede yol kapanması haberi bulunamadı.</div>'}
+        <div class="muted" style="font-size:.82rem">Güzergâh hesapları hasarı bilmez. Yola çıkmadan <a href="${KGM_URL}" target="_blank" rel="noopener">Karayolları yol durumu</a> sayfasını ve AFAD duyurularını kontrol edin.</div></div>
       ${items.length ? `<ul class="news">${items.slice(0, 15).map((x) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a>
         <span class="muted"> · ${esc(x.source)}${x.date ? ` · ${relTime(x.date)}` : ''}</span></li>`).join('')}</ul>`
         : '<p class="muted">Henüz bu bölgeyle ilgili haber bulunamadı. İlk haberler genellikle depremden 15–30 dakika sonra düşer.</p>'}
@@ -142,9 +160,80 @@ async function loadNews() {
 loadNews();
 setInterval(loadNews, 5 * 60e3);
 
+// Ekip koordinasyonu: hangi ekip bu depreme gidiyor, ne durumda (herkese açık; her ekip yalnızca kendi bildirimini değiştirir)
+const TEAM_KEYS = 'stk.ekipBildirimleri';
+const teamKeys = () => { try { return JSON.parse(localStorage.getItem(TEAM_KEYS)) || {}; } catch { return {}; } };
+const DURUM_RENK = { alarm: '#b45309', yolda: '#1d4ed8', bolgede: '#7c3aed', gorevde: '#15803d', dondu: '#64748b' };
+async function loadTeams() {
+  const box = $('#teams');
+  if (!box) return;
+  let data;
+  try { data = await api(`/api/forms/${id}/teams`); } catch (e) { box.innerHTML = `<h2>Ekip koordinasyonu</h2><p class="muted">Alınamadı (${esc(e.message)}).</p>`; return; }
+  const { durumlar, teams } = data;
+  const keys = teamKeys();
+  const mine = teams.find((t) => keys[t.id]);
+  const aktif = teams.filter((t) => t.durum !== 'dondu');
+  const sayi = (d) => teams.filter((t) => t.durum === d).length;
+  const kisi = aktif.reduce((a, t) => a + (t.kisi || 0), 0), k9 = aktif.reduce((a, t) => a + (t.k9 || 0), 0);
+  const form = (t = {}) => `<form id="teamForm" class="grid2" style="margin-top:10px">
+      <label>Ekip adı<input name="ekipAdi" required value="${esc(t.ekipAdi ?? ekip.ekipAdi ?? '')}"></label>
+      <label>Kurum<input name="kurum" placeholder="AFAD, STK, belediye…" value="${esc(t.kurum ?? '')}"></label>
+      <label>Çıkış yeri (üs)<input name="ussu" value="${esc(t.ussu ?? ekip.ekipUssu ?? '')}"></label>
+      <label>Durum<select name="durum">${Object.entries(durumlar).map(([k, v]) => `<option value="${k}" ${t.durum === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
+      <label>Personel sayısı<input name="kisi" type="number" min="0" value="${esc(t.kisi ?? '')}"></label>
+      <label>K9 (köpek) sayısı<input name="k9" type="number" min="0" value="${esc(t.k9 ?? '')}"></label>
+      <label>Tahmini varış<input name="varis" placeholder="ör. 16.12 18:00" value="${esc(t.varis ?? '')}"></label>
+      <label>Görev bölgesi<input name="bolge" placeholder="mahalle / sektör" value="${esc(t.bolge ?? '')}"></label>
+      <label>İletişim (telsiz kanalı / telefon)<input name="iletisim" value="${esc(t.iletisim ?? '')}"></label>
+      <label>Not<input name="not" value="${esc(t.not ?? '')}"></label>
+      <div class="row"><button class="primary">${t.id ? 'Güncelle' : 'Ekibimi bildir'}</button>${t.id ? '<button type="button" id="teamDel">Bildirimi kaldır</button>' : ''}</div>
+    </form>`;
+  box.innerHTML = `<h2>Ekip koordinasyonu</h2>
+    <p class="muted" style="margin-top:0">Bu depreme giden ekipler kendilerini buraya bildirir. Böylece aynı bölgeye gereğinden fazla ekip yığılmaz ve görev dağılımı görülür. Bildirimi yalnızca bildiren ekip (bu tarayıcı) ya da yönetici değiştirebilir.</p>
+    <div class="stats">${['alarm', 'yolda', 'bolgede', 'gorevde'].map((d) => `<div class="stat"><b style="color:${DURUM_RENK[d]}">${sayi(d)}</b><span>${esc(durumlar[d])}</span></div>`).join('')}
+      <div class="stat"><b>${kisi}</b><span>aktif personel${k9 ? ` · ${k9} K9` : ''}</span></div></div>
+    ${teams.length ? `<div style="overflow-x:auto"><table><thead><tr><th>Ekip</th><th>Durum</th><th>Çıkış</th><th>Kişi</th><th>Varış</th><th>Bölge</th><th>İletişim</th><th>Güncelleme</th></tr></thead><tbody>
+      ${teams.map((t) => `<tr${keys[t.id] ? ' style="background:#fff7ed"' : ''}><td><b>${esc(t.ekipAdi)}</b>${t.kurum ? `<div class="muted" style="font-size:.8rem">${esc(t.kurum)}</div>` : ''}${t.not ? `<div class="muted" style="font-size:.8rem">${esc(t.not)}</div>` : ''}</td>
+        <td><span class="badge" style="background:${DURUM_RENK[t.durum]};color:#fff">${esc(durumlar[t.durum])}</span></td><td>${esc(t.ussu)}</td><td>${t.kisi || ''}${t.k9 ? ` + ${t.k9} K9` : ''}</td>
+        <td>${esc(t.varis)}</td><td>${esc(t.bolge)}</td><td>${esc(t.iletisim)}</td><td class="muted">${relTime(t.updatedAt)}</td></tr>`).join('')}</tbody></table></div>`
+      : '<p class="muted">Henüz bildirilen ekip yok.</p>'}
+    ${mine ? `<details open><summary><b>Ekibinizin bildirimini güncelleyin</b></summary>${form(mine)}</details>` : `<details><summary><b>Ekibimi bildir</b></summary>${form()}</details>`}`;
+  $('#teamForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const body = Object.fromEntries(new FormData(e.target));
+    try {
+      if (mine) await api(`/api/forms/${id}/teams/${mine.id}`, { method: 'PUT', body, key: keys[mine.id] });
+      else { const t = await api(`/api/forms/${id}/teams`, { method: 'POST', body }); localStorage.setItem(TEAM_KEYS, JSON.stringify({ ...teamKeys(), [t.id]: t.key })); }
+      loadTeams();
+    } catch (err) { alertBox(err.message); }
+  };
+  $('#teamDel')?.addEventListener('click', async () => {
+    await api(`/api/forms/${id}/teams/${mine.id}`, { method: 'DELETE', key: keys[mine.id] }).catch((err) => alertBox(err.message));
+    loadTeams();
+  });
+}
+const alertBox = (m) => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3500); };
+loadTeams();
+setInterval(loadTeams, 60e3);
+
+$('#offlineSave')?.addEventListener('click', async (e) => {
+  const b = e.target; b.disabled = true; b.textContent = 'İndiriliyor…';
+  try {
+    const { saveOffline } = await import('/js/offline.js');
+    const r = await saveOffline(ev);
+    b.textContent = `Kaydedildi (${r.ok}/${r.total})`;
+    alertBox('Bu deprem sayfası, haberler, ekip listesi ve çevre haritası internet olmadan da açılabilir.');
+  } catch (err) { b.disabled = false; b.textContent = 'Çevrimdışı için kaydet'; alertBox(err.message); }
+});
+
 if (window.matchMedia('(max-width: 720px)').matches) $('#top').style.gridTemplateColumns = '1fr';
 
 $('#main').addEventListener('click', async (e) => {
+  if (e.target.dataset.onay) {
+    await api(`/api/forms/${id}/onay`, { method: 'POST', body: { key: e.target.dataset.onay, onay: e.target.dataset.v === '1' } }).catch((err) => alertBox(err.message));
+    location.reload();
+    return;
+  }
   const d = e.target.dataset.doc;
   if (!d) return;
   e.target.textContent = 'Hazırlanıyor…';

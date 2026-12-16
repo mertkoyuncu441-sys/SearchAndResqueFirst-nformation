@@ -15,7 +15,8 @@
     "express": "^4.22.3",
     "iconv-lite": "^0.7.3",
     "leaflet": "1.9",
-    "pdfmake": "^0.2.23"
+    "pdfmake": "^0.2.23",
+    "web-push": "^3.6.7"
   },
   "type": "module"
 }

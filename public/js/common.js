@@ -1,4 +1,5 @@
 // Sayfalar arası ortak yardımcılar.
+import { registerSW } from '/js/offline.js';
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -13,12 +14,16 @@ export async function api(path, opts = {}) {
 }
 
 export function header(active) {
-  const links = [['/', 'Depremler'], ['/belgelerim.html', 'Belgelerim'], ['/bilgi.html', 'Genel bilgiler'], ['/ekip.html', 'Ekip profilim']];
+  const links = [['/', 'Depremler'], ['/belgelerim.html', 'Belgelerim'], ['/bilgi.html', 'Genel bilgiler'], ['/ekip.html', 'Ekip profilim'], ['/bildirim.html', 'Bildirimler']];
+  registerSW();
+  window.addEventListener('offline', () => document.body.classList.add('offline'));
+  window.addEventListener('online', () => document.body.classList.remove('offline'));
+  if (!navigator.onLine) document.body.classList.add('offline');
   document.body.insertAdjacentHTML('afterbegin', `
     <header class="top"><b>Arama Kurtarma Ön-Görev Formu</b>
       <nav>${links.map(([h, t]) => `<a href="${h}" class="${h === active ? 'active' : ''}">${t}</a>`).join('')}</nav>
       <span class="grow"></span><a href="#" id="adminLink" style="color:#94a3b8;font-size:.85rem;text-decoration:none"></a>
-    </header><div class="toast" id="toast"></div>`);
+    </header><div class="offline-bar">Çevrimdışısınız: daha önce açılan ya da kaydedilen bilgiler gösteriliyor.</div><div class="toast" id="toast"></div>`);
   status().then((st) => {
     const a = $('#adminLink');
     a.textContent = st.admin ? 'Yönetici · çıkış' : 'Yönetici girişi';

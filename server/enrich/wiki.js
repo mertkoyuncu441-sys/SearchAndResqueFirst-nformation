@@ -105,7 +105,8 @@ export async function wiki(q, il) {
   const wd = parseWikidata(await getJson(`${WDQS}?${new URLSearchParams({ query: sparql(il), format: 'json' })}`), q);
   const sources = [{ baslik: `Vikiveri: ${il} ili`, url: 'https://www.wikidata.org/' }];
   let values = { ...wd.values };
-  if (wd.article) {
+  // Vikipedi metinleri herkesçe düzenlenebildiği için varsayılan olarak kullanılmaz (WIKIPEDIA_METIN=1 ile açılır)
+  if (wd.article && process.env.WIKIPEDIA_METIN === '1') {
     const title = decodeURIComponent(wd.article.split('/wiki/')[1] || '').replace(/_/g, ' ');
     const p = new URLSearchParams({ action: 'query', prop: 'extracts', explaintext: '1', exsectionformat: 'wiki', titles: title, format: 'json', formatversion: '2', redirects: '1' });
     const page = (await getJson(`${WP_API}?${p}`))?.query?.pages?.[0];

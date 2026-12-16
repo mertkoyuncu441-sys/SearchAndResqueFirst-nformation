@@ -2,16 +2,18 @@
 // Yalnızca başlık, kaynak, tarih ve bağlantı saklanır; haber metni kopyalanmaz.
 import * as store from './store.js';
 import { norm, distanceKm } from './kandilli.js';
+import { refreshAfad } from './enrich/index.js';
 
 const UA = 'stk-onbilgi/1.0 (arama kurtarma on-gorev formu)';
 const REFRESH_MIN = Number(process.env.NEWS_REFRESH_MIN || 15);
 const ACTIVE_DAYS = Number(process.env.NEWS_ACTIVE_DAYS || 3);
-const MAX_ITEMS = 40;
+const MAX_ITEMS = 60;
 
 const gnews = (q) => `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=tr&gl=TR&ceid=TR:tr`;
 export const FEEDS = (il) => [
   { id: 'google', name: 'Google Haberler', url: gnews(`"${il}" deprem when:3d`), search: true },
   { id: 'google-afad', name: 'Google Haberler (AFAD)', url: gnews(`"${il}" AFAD when:3d`), search: true },
+  { id: 'google-yol', name: 'Google Haberler (yol durumu)', url: gnews(`"${il}" (yol OR karayolu OR köprü OR tünel) (kapandı OR kapalı OR ulaşıma OR heyelan) when:3d`), search: true, yol: true },
   { id: 'aa', name: 'Anadolu Ajansı', url: 'https://www.aa.com.tr/tr/rss/default?cat=guncel' },
   { id: 'trt', name: 'TRT Haber', url: 'https://www.trthaber.com/sondakika_articles.rss' },
   { id: 'trt-turkiye', name: 'TRT Haber', url: 'https://www.trthaber.com/turkiye_articles.rss' },
@@ -61,6 +63,13 @@ export function relevant(item, terms) {
   const t = words(`${item.title} ${item.desc}`);
   return terms.some((p) => t.includes(` ${p}`)) && QUAKE_WORDS.some((w) => t.includes(w));
 }
+// Yol durumu: yol/köprü/tünel kelimesi ve kapanma/hasar kelimesi birlikte geçmeli
+const ROAD_WORDS = ['yol', 'yolu', 'karayolu', 'otoyol', 'kopru', 'tunel', 'viyaduk', 'gecit'];
+const ROAD_STATE = ['kapandi', 'kapali', 'kapatildi', 'ulasima', 'trafige', 'heyelan', 'cokme', 'hasar', 'acildi', 'tek seritten'];
+export function isRoad(item) {
+  const t = words(`${item.title} ${item.desc}`);
+  return ROAD_WORDS.some((w) => t.includes(` ${w} `) || t.includes(` ${w}`)) && ROAD_STATE.some((w) => t.includes(w));
+}
 export const quakeTime = (q) => Date.parse(`${q.date}T${q.time}+03:00`);
 
 function fromFeed(feed, items, q, il) {
@@ -69,12 +78,13 @@ function fromFeed(feed, items, q, il) {
   return items.filter((x) => {
     if (x.date && x.date < since) return false;
     if (feed.gdacs) return /EQ/i.test(x.eventType) && x.lat != null && distanceKm(q, { lat: x.lat, lon: x.lon }) <= 150;
+    if (feed.yol) return isRoad(x) && terms.some((p) => words(`${x.title} ${x.desc}`).includes(` ${p}`));
     return relevant(x, terms);
   }).map((x) => {
     // Google Haberler başlığı "Başlık - Kaynak" biçimindedir
     let title = x.title, source = x.source || feed.name;
     if (feed.search && x.source && title.endsWith(` - ${x.source}`)) title = title.slice(0, -(x.source.length + 3));
-    return { title, link: x.link, source, date: x.date ? new Date(x.date).toISOString() : null, via: feed.id };
+    return { title, link: x.link, source, date: x.date ? new Date(x.date).toISOString() : null, via: feed.id, ...(isRoad(x) ? { tur: 'yol' } : {}) };
   });
 }
 
@@ -145,6 +155,7 @@ export async function refreshAllNews() {
   for (const f of await store.listForms()) {
     if (f.parentId || !f.quake || quakeTime(f.quake) < since) continue;
     await refreshNews(f.id).catch((e) => console.error('[haber]', e.message));
+    await refreshAfad(f.id).catch(() => {});
   }
 }
 export const NEWS_REFRESH_MS = REFRESH_MIN * 60e3;

@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Brifing PDF · Ön-Görev Formu</title><link rel="stylesheet" href="/css/app.css"><link rel="icon" href="data:,">
+<title>Brifing PDF · Ön-Görev Formu</title><link rel="stylesheet" href="/css/app.css"><link rel="icon" href="/icons/icon-192.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b2265"><link rel="apple-touch-icon" href="/icons/icon-192.png">
 <script src="/vendor/pdfmake.min.js"></script><script src="/vendor/vfs_fonts.js"></script></head>
 <body><main>
   <div class="hero" id="hero"></div>
@@ -25,7 +25,7 @@ import { downloadBriefing, fetchRoutes, faultMap, geologyMap, topoMap, routeMap,
 header('/');
 const id = new URLSearchParams(location.search).get('id');
 $('#page').href = `/deprem.html?id=${id}`;
-const NAMES = { hava: 'Hava durumu (Open-Meteo)', gecmisDepremler: 'Geçmiş depremler (USGS)', osm: 'Hastane, havalimanı, altyapı (OpenStreetMap)', vikipedi: 'İl bilgileri (Vikipedi / Vikiveri)', faylar: 'Aktif faylar (GEM Küresel Aktif Fay Veritabanı)', yapiStoku: 'Yapı stoku (TÜİK)', arastirma: 'Web araştırması' };
+const NAMES = { hava: 'Hava durumu (Open-Meteo)', gecmisDepremler: 'Geçmiş depremler (USGS)', osm: 'Hastane, havalimanı, altyapı (OpenStreetMap)', vikipedi: 'İl bilgileri (Vikipedi / Vikiveri)', afad: 'AFAD resmî deprem kaydı', faylar: 'Aktif faylar (GEM Küresel Aktif Fay Veritabanı)', yapiStoku: 'Yapı stoku (TÜİK)', arastirma: 'Web araştırması' };
 let form;
 async function load() {
   form = await api(`/api/forms/${id}`);
@@ -75,8 +75,9 @@ $('#pdf').onclick = async () => {
     }
     step('Haberler alınıyor…');
     const news = q ? (await api(`/api/forms/${id}/news`).catch(() => ({ items: [] }))).items || [] : [];
+    const teams = q ? await api(`/api/forms/${id}/teams`).catch(() => null) : null;
     step('PDF hazırlanıyor…');
-    await downloadBriefing(f, ekip, { routes, maps, news });
+    await downloadBriefing(f, ekip, { routes, maps, news, teams });
     $('#pdfNote').textContent = '';
   } catch (e) { toast(`PDF hazırlanamadı: ${e.message}`); $('#pdfNote').textContent = ''; }
   $('#pdf').disabled = false;

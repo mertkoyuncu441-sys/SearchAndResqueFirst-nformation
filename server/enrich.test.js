@@ -108,3 +108,20 @@ test('yapı stoku metni il adını normalleştirerek bulur', async () => {
   assert.match(t, /Türkiye geneli/);
   assert.equal(yapiText('Bilinmeyen', data), null);
 });
+
+test('AFAD kaydı Kandilli depremiyle eşleşir (UTC saat, yakınlık)', async () => {
+  const { pickEvent, formatAfad } = await import('./enrich/afad.js');
+  const q = { date: '2026-12-15', time: '11:42:10', lat: 39.0731, lon: 28.9905, mag: 5.1, magType: 'Mw', region: 'NASA-SIMAV (KUTAHYA)' };
+  const list = [
+    { eventID: '700001', date: '2026-12-15T08:42:20', latitude: '39.08', longitude: '29.01', depth: '7.2', type: 'Mw', magnitude: '4.8', location: 'Simav (Kütahya)', province: 'Kütahya', district: 'Simav' },
+    { eventID: '700002', date: '2026-12-15T08:42:15', latitude: '36.0', longitude: '28.0', depth: '10', type: 'ML', magnitude: '3.0', location: 'Akdeniz' },
+    { eventID: '700003', date: '2026-12-15T09:30:00', latitude: '39.07', longitude: '28.99', depth: '5', type: 'ML', magnitude: '2.1', location: 'Simav (Kütahya)' },
+  ];
+  const e = pickEvent(list, q);
+  assert.equal(e.id, '700001');
+  const t = formatAfad(e, q);
+  assert.match(t, /AFAD: Mw 4,8 büyüklüğünde, 7,2 km derinlikte \(15\.12\.2026 11:42:20 TSİ\)/);
+  assert.match(t, /0,3 fark/);
+  assert.match(t, /event-detail\/700001/);
+  assert.equal(pickEvent([list[1], list[2]], q), null);
+});

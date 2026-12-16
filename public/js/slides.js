@@ -37,12 +37,14 @@ function bulletSlides(title, items) {
 }
 
 // "Etiket: değer" maddeleri
+let UNVERIFIED = {};
 function kvItems(v, pairs) {
   const items = [];
   for (const [label, key] of pairs) {
     if (!has(v[key])) continue;
     const ls = lines(v[key]);
-    items.push({ plain: `${label}: ${ls[0]}`, node: { text: [{ text: `${label}: `, bold: true }, ls[0]] } });
+    const warn = UNVERIFIED[key] ? [{ text: ' [doğrulanmadı]', color: '#b91c1c', fontSize: 8 }] : [];
+    items.push({ plain: `${label}: ${ls[0]}`, node: { text: [{ text: `${label}: `, bold: true }, ls[0], ...warn] } });
     for (const l of ls.slice(1)) items.push({ plain: l, node: { text: l, margin: [12, 0, 0, 0] } });
   }
   return items;
@@ -237,10 +239,11 @@ async function toDataUrl(src) {
   } catch { return null; }
 }
 
-export async function buildBriefing(form, ekip = {}, { routes = [], maps = {}, news = [] } = {}) {
+export async function buildBriefing(form, ekip = {}, { routes = [], maps = {}, news = [], teams = null } = {}) {
   const rota = routes[0] ? `${routes[0].text}${routes[0].yollar.length ? ` (${routes[0].yollar.join(', ')})` : ''}` : '';
   const v = { ...form.values };
   const q = form.quake;
+  UNVERIFIED = Object.fromEntries(Object.entries(form.dogrulama || {}).filter(([, d]) => d === 'dogrulanmadi').map(([k]) => [k, true]));
   for (const k of ['ekipAdi', 'ekipYapisi', 'araclar', 'oturmaPlani', 'telsizler', 'frekanslar', 'gorevSirasindaTahliye', 'gorevSonuTahliye', 'anaKamp']) {
     if (ekip[k] != null && (Array.isArray(ekip[k]) ? ekip[k].length : has(ekip[k]))) v[k] = ekip[k];
   }
@@ -261,7 +264,8 @@ export async function buildBriefing(form, ekip = {}, { routes = [], maps = {}, n
   ]);
   // 2. Ne biliyoruz
   const know = [...lines(v.ilkRaporlar).filter((l) => !/:\s*$/.test(l))];
-  if (has(v.afadSeviye)) know.push(`AFAD: ${clean(v.afadSeviye)}`);
+  for (const l of lines(v.afadDeprem).filter((x) => !/olay sayfası/.test(x))) know.push(l);
+  if (has(v.afadSeviye)) know.push(`AFAD seviyesi: ${clean(v.afadSeviye)}`);
   if (has(v.ekipDurumu)) know.push(`${ekip.ekipAdi || 'Ekip'}: ${clean(v.ekipDurumu)}`);
   know.push(...lines(v.sonDurum));
   if (rota || v.ussUzaklik) know.push(`Üsse uzaklık: ${[rota, ...lines(v.ussUzaklik)].filter(Boolean)[0]}`);
@@ -269,11 +273,17 @@ export async function buildBriefing(form, ekip = {}, { routes = [], maps = {}, n
   if (map) slides.push([{ columns: [{ image: map, fit: [400, 270], width: 410 }, { width: '*', stack: [{ text: 'Depremle ilgili ne biliyoruz?', fontSize: 18, bold: true, margin: [10, 10, 0, 10] }, { ul: know, fontSize: 10.5, margin: [10, 0, 0, 0] }] }] }]);
   else if (know.length) slides.push(...bulletSlides('Depremle ilgili ne biliyoruz?', know));
   // 2b. Son durum ve haberler (başlık ve bağlantı)
-  if (news.length) {
+  if (news.some((x) => x.tur !== 'yol')) {
     const fmt = (iso) => (iso ? new Date(iso).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '');
-    const list = news.slice(0, 10).map((x) => ({ text: [{ text: x.title, link: x.link, color: NAVY }, { text: `  ${x.source}${x.date ? ` · ${fmt(x.date)}` : ''}`, color: '#666', fontSize: 8.5 }], margin: [0, 0, 0, 3] }));
+    const list = news.filter((x) => x.tur !== 'yol').slice(0, 10).map((x) => ({ text: [{ text: x.title, link: x.link, color: NAVY }, { text: `  ${x.source}${x.date ? ` · ${fmt(x.date)}` : ''}`, color: '#666', fontSize: 8.5 }], margin: [0, 0, 0, 3] }));
     slides.push([titleBlock('Son durum ve haberler'), { ul: list, fontSize: 10 },
       { text: `PDF hazırlanırken derlendi (${fmt(new Date().toISOString())}). Bilgileri AFAD ve resmî kaynaklardan doğrulayın.`, fontSize: 8, color: '#666', margin: [0, 8, 0, 0] }]);
+  }
+  // 2c. Ekip koordinasyonu
+  if (teams?.teams?.length) {
+    const D = teams.durumlar;
+    slides.push(...tableSlide('Bölgeye bildirilen ekipler', ['Ekip', 'Kurum', 'Durum', 'Çıkış', 'Kişi', 'K9', 'Varış', 'Bölge'],
+      teams.teams.map((t) => [t.ekipAdi, t.kurum, D[t.durum] || t.durum, t.ussu, t.kisi || '', t.k9 || '', t.varis, t.bolge])));
   }
   // 3. Şehre ait önemli bilgiler
   slides.push(...bulletSlides('Şehre ait önemli bilgiler', kvItems(v, [['Nüfus', 'nufus'], ['Yüzölçümü', 'yuzolcumu'], ['Rakım', 'rakim'], ['Koordinat', 'koordinat'], ['Fay hatları', 'fayHatlari']])));
@@ -290,7 +300,10 @@ export async function buildBriefing(form, ekip = {}, { routes = [], maps = {}, n
   // 6. Ulaşım
   slides.push(...bulletSlides('Ulaşım seçenekleri', kvItems({ ...v, rota }, [['Üsten karayolu', 'rota'], ['Kuş uçuşu', 'ussUzaklik'], ['En yakın iller', 'enYakinIller'], ['Karayolu', 'karayolu'], ['Havalimanı', 'havaalani'], ['Demiryolu', 'demiryolu'], ['Limanlar', 'limanlar'], ['Köprü / tünel', 'kopruTunel']])));
   if (routes.length) {
-    slides.push(...bulletSlides(`Güzergâhlar: ${ekip.ekipUssu || 'üs'} – ${placeName}`, routes.map((r, i) => `Rota ${i + 1}: ${r.text}${r.yollar.length ? ` – ${r.yollar.join(', ')}` : ''}`).concat(['Süreler trafik ve deprem hasarı hesaba katılmadan hesaplanmıştır; köprü, viyadük ve tünel geçişleri kontrollü yapılmalıdır.'])));
+    const yol = news.filter((x) => x.tur === 'yol').slice(0, 5).map((x) => `Uyarı (${x.source}): ${x.title}`);
+    slides.push(...bulletSlides(`Güzergâhlar: ${ekip.ekipUssu || 'üs'} – ${placeName}`, routes.map((r, i) => `Rota ${i + 1}: ${r.text}${r.yollar.length ? ` – ${r.yollar.join(', ')}` : ''}`)
+      .concat(yol.length ? yol : ['Bölgede yol kapanması haberi bulunamadı (PDF hazırlanırken).'])
+      .concat(['Süreler trafik ve deprem hasarı hesaba katılmadan hesaplanmıştır; köprü, viyadük ve tünel geçişleri kontrollü yapılmalıdır. Yola çıkmadan Karayolları yol durumu ve AFAD duyurularını kontrol edin.'])));
     if (maps.rota) slides.push(imageSlide(`${ekip.ekipUssu || 'Üs'} – ${placeName} güzergâhları`, maps.rota));
   }
   for (const g of pics('ulasim')) slides.push(imageSlide(g.baslik, imgs[g.src]));
@@ -311,7 +324,7 @@ export async function buildBriefing(form, ekip = {}, { routes = [], maps = {}, n
   if (maps.hastane && hs.length) {
     slides.push([{ columns: [
       { image: maps.hastane, fit: [440, 270], width: 450 },
-      { width: '*', stack: [{ text: 'HASTANELER', fontSize: 16, bold: true, margin: [12, 0, 0, 8] }, { ol: hs.slice(0, 12).map((h) => `${h.ad} – ${String(h.km).replace('.', ',')} km`), fontSize: 9, margin: [12, 0, 0, 0] }] },
+      { width: '*', stack: [{ text: 'HASTANELER', fontSize: 16, bold: true, margin: [12, 0, 0, 2] }, { text: UNVERIFIED.hastaneler ? 'Kaynak: OpenStreetMap [doğrulanmadı]' : (form.auto?.hastaneler || '').includes('saglik') ? 'Kaynak: T.C. Sağlık Bakanlığı' : 'Kaynak: OpenStreetMap', fontSize: 8, color: UNVERIFIED.hastaneler ? '#b91c1c' : '#666', margin: [12, 0, 0, 6] }, { ol: hs.slice(0, 12).map((h) => `${h.ad} – ${String(h.km).replace('.', ',')} km`), fontSize: 9, margin: [12, 0, 0, 0] }] },
     ] }]);
   } else if (has(v.hastaneler)) slides.push(...bulletSlides('Hastaneler', lines(v.hastaneler)));
   for (const g of pics('saglik')) slides.push(imageSlide(g.baslik, imgs[g.src]));
@@ -324,7 +337,7 @@ export async function buildBriefing(form, ekip = {}, { routes = [], maps = {}, n
   for (const g of [...pics('haberlesme'), ...pics('tahliye')]) slides.push(imageSlide(g.baslik, imgs[g.src]));
   if (has(v.anaKamp)) slides.push(...bulletSlides('Ana kamp planı', lines(v.anaKamp)));
   // 11. Kaynaklar
-  if (has(v.kaynaklar)) slides.push(...bulletSlides('Kaynaklar', lines(v.kaynaklar)));
+  if (has(v.kaynaklar)) slides.push(...bulletSlides('Kaynaklar', lines(v.kaynaklar).concat(Object.keys(UNVERIFIED).length ? ['[doğrulanmadı]: Herkesçe düzenlenebilen kaynaklardan (OpenStreetMap, Vikiveri) gelen ve yönetici tarafından henüz kontrol edilmemiş bilgi.'] : [])));
 
   const content = slides.filter((s) => s.length).flatMap((s, i) => (i ? [{ text: '', pageBreak: 'before' }, ...s] : s));
   return {

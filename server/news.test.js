@@ -43,3 +43,10 @@ test('akışlardan haber toplama: tarih, GDACS uzaklığı, Google başlığı',
     assert.equal(merged.length, new Set(titles).size);
   } finally { globalThis.fetch = real; }
 });
+
+test('yol durumu haberleri ayrılır', async () => {
+  const { isRoad } = await import('./news.js');
+  assert.ok(isRoad({ title: 'Simav-Gediz karayolu heyelan nedeniyle ulaşıma kapandı', desc: '' }));
+  assert.ok(isRoad({ title: 'Deprem sonrası köprüde hasar oluştu', desc: '' }));
+  assert.ok(!isRoad({ title: 'AFAD ekipleri bölgede çalışıyor', desc: '' }));
+});

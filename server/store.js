@@ -54,3 +54,8 @@ export async function saveNews(id, news) {
   await writeJson(path.join(NEWS, `${id}.json`), news);
   return news;
 }
+
+// Genel amaçlı küçük kayıtlar (ekip bildirimleri, bildirim abonelikleri vb.)
+export const getData = (name, fallback) => readJson(path.join(DATA, `${name}.json`), fallback);
+export const saveData = (name, value) => writeJson(path.join(DATA, `${name}.json`), value);
+export const safe = safeId;

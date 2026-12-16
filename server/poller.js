@@ -4,6 +4,7 @@ import { quakeForm } from './prefill.js';
 import * as store from './store.js';
 import { enrichForm, refreshWeather } from './enrich/index.js';
 import { refreshNews, refreshAllNews, NEWS_REFRESH_MS } from './news.js';
+import { notifyQuake } from './notify.js';
 
 export const MIN_MAG = Number(process.env.MIN_MAG || 5);
 const POLL_SEC = Number(process.env.POLL_SEC || 60);
@@ -48,6 +49,7 @@ export async function ingest(list) {
     created.push(form);
     enrichForm(form.id); // arka planda: hava, geçmiş depremler, tesisler, araştırma
     refreshNews(form.id).catch((e) => console.error('[haber]', e.message));
+    notifyQuake(form).catch((e) => console.error('[bildirim]', e.message));
     console.log(`[poller] ${q.region} ${q.magType}${q.mag} için form oluşturuldu: ${form.id}`);
   }
   await store.saveState(state);

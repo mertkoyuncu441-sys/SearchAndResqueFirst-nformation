@@ -3,3 +3,6 @@ data/forms
 data/state.json
 deploy
 data/news
+data/teams
+data/push.json
+data/vapid.json
